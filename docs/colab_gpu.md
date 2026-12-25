@@ -48,7 +48,7 @@ Before the commit, use `git status --short` to confirm that `output/`, `.venv/`,
 The notebook needs these files in the pushed branch:
 
 - `main.py` and the `orchestrator/`, `scene_engine/`, `blender/`, `adapters/` and `configs/` folders.
-- `blender/probe_devices.py`, which reports the devices Blender can see.
+- `blender/probe_devices.py`, which reports the devices Blender can see and tests the same GPU selection code the renderer uses.
 - `notebooks/colab_gpu_render.ipynb`.
 
 ### Every later scene
@@ -107,11 +107,13 @@ Run the cells from top to bottom. The notebook does the following:
 3. Runs `nvidia-smi` to list the NVIDIA GPU.
 4. Installs FFmpeg, the small Blender runtime libraries, and the project's `requirements.txt`.
 5. Downloads the official Blender **3.6.23** Linux x64 archive, checks its SHA-256 digest, and extracts it under `/content`.
-6. Runs `blender/probe_devices.py` to list the CUDA and OptiX devices Blender can see.
+6. Runs `blender/probe_devices.py` to list the CUDA and OptiX devices Blender can see and to test the same GPU selection code the renderer uses.
 7. Runs the existing `main.py validate` command.
-8. Runs the existing `main.py render` command with `--engine cycles --cycles-device auto --profile reference`.
-9. Shows the manifest summary and an inline preview.
+8. Runs the existing `main.py render` command with `--engine cycles --cycles-device auto --profile reference` and shows its output as it is produced.
+9. Prints the actual device recorded by Blender, shows the manifest summary and displays an inline preview.
 10. Creates a ZIP of the output folder and asks Colab to download it.
+
+At the probe, the notebook prints the GPU Blender can see and a preflight device-selection test. After the render it prints the actual device recorded by Blender. Those messages include the requested device, the actual device, the backend and any CPU fallback reason. The final message is the authoritative result.
 
 If `nvidia-smi` shows a GPU but Blender cannot use it, the notebook still finishes. Cycles reports the requested and actual device in `manifest.json` under `render.cycles_device`. When the requested device is not available, `render.gpu_fallback` is `true` and the reason is recorded.
 
@@ -139,9 +141,9 @@ Colab storage is temporary. Download the ZIP before the runtime is reset or disc
 
 ## Testing status
 
-- The local test suite (64 tests) passes on this Mac. It includes a real six-frame Cycles render that requests `auto`, confirms the recorded device, and completes on the CPU fallback.
-- The Linux setup was exercised in a Debian 13 container (not Colab itself): FFmpeg, the Blender 3.6.23 Linux download, its SHA-256 check, Blender startup, the device probe, validation, and a full six-frame render with CPU fallback. That run has no NVIDIA device.
-- All 13 notebook cells were executed end to end in that container against a local `file://` Git repository with a two-commit history. The latest commit added one test scene. The notebook selected that scene with no edited settings, installed Blender, rendered it, displayed the summary and created the ZIP with no error outputs. The device was the CPU fallback.
+- The local test suite (65 tests) passes on this Mac. It includes a real six-frame Cycles render that requests `auto`, confirms the recorded device, and completes on the CPU fallback, plus a Blender probe test for its preflight device-selection result.
+- The Linux setup was exercised in a Debian 13 container (not Colab itself): FFmpeg, the Blender 3.6.23 Linux download, its SHA-256 check, Blender startup, the device probe and selection test, validation, and a full six-frame render with CPU fallback. That run has no NVIDIA device.
+- All 13 notebook cells were executed end to end in that container against a local `file://` Git repository with a two-commit history. The latest commit added one test scene. The notebook selected that scene with no edited settings, installed Blender, rendered it, displayed the new preflight and actual GPU status messages, the summary and the ZIP with no error outputs. The CPU-only test correctly reported the CPU fallback both before and after rendering.
 - **Not yet tested:** an actual CUDA/OptiX render on a T4 or other NVIDIA GPU, and full notebook execution inside the real Colab interface (as opposed to the Debian container). Those require a GPU-enabled Colab runtime. The first real run should be checked against the manifest device fields above. The GitHub clone URL itself needs the pushed repository; the configured remote is `https://github.com/aurora10/ai-3d-renderer.git`.
 
 ## Limits and things that stay on the CPU
@@ -167,7 +169,7 @@ In the manifest:
 - `render.gpu_fallback` is `true` if CPU was used after a GPU request.
 - `render.cycles_device.reason` explains a fallback.
 
-If those fields show GPU, the render used the NVIDIA card. If they show CPU, read the reason and the notebook's probe output. A missing GPU runtime, an unavailable CUDA/OptiX build, or a driver problem will produce the CPU fallback.
+The notebook prints this same information before and after the render. If those fields show GPU, the render used the NVIDIA card. If they show CPU, read the reason and the notebook's preflight output. A missing GPU runtime, an unavailable CUDA/OptiX build, or a driver problem will produce the CPU fallback.
 
 ## Troubleshooting
 
@@ -176,6 +178,7 @@ If those fields show GPU, the render used the NVIDIA card. If they show CPU, rea
 | The clone cell fails | Is the repository public, is the branch pushed, and does `REPO_URL` point to it? The notebook refuses to prompt for credentials. |
 | `nvidia-smi` reports no GPU | Change the Colab runtime type to GPU and reconnect. A CPU runtime can still render with the fallback. |
 | Blender sees no CUDA/OptiX device | Check the probe output above the render. The manifest's `render.cycles_device.reason` says why Cycles used CPU. Reconnect a GPU runtime if needed. |
+| The Colab GPU graph looks flat | Use the notebook's `GPU status before render` and `GPU status after render` messages. They come from Blender's own device report. The Colab graph is separate. |
 | The notebook says no scene was found | Add a scene `.json` under `examples/`, commit it, and push it. Files outside `examples/` are not considered. |
 | The notebook says more than one scene changed | The newest scene-changing commit contains several scene files. Push each scene in its own commit. |
 | The notebook picked the wrong scene | The selected scene is the one changed in the most recent scene-changing commit. Push the scene you want in a newer commit. |

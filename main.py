@@ -138,7 +138,7 @@ def command_render(args: argparse.Namespace) -> int:
         names = ", ".join(device_info.get("gpu_names", []))
         detail = f" ({names})" if names else ""
         print(
-            f"Cycles device: {device_info.get('actual', '?')} / "
+            f"Cycles device (actual): {device_info.get('actual', '?')} / "
             f"{device_info.get('backend', '?')}{detail}"
         )
         if device_info.get("fallback"):

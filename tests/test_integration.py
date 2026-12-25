@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
 
 from adapters.generic_video import probe_video, verify_video_decodable
+from orchestrator.blender_runner import discover_blender
 from orchestrator.job_manager import OutputDirectoryError, create_render_job
 from orchestrator.pipeline import export_outputs, render_scene
 from orchestrator.verify import check_sequence, exr_info, png_dimensions, verify_render_outputs
@@ -169,3 +171,40 @@ def test_cycles_auto_device_records_gpu_or_cpu_fallback(
     assert manifest["render_settings"]["rgb_engine"] == expected_engine
     assert manifest["render_settings"]["data_pass_engine"] == expected_engine
     assert manifest["video"]["frame_count"] == 6
+
+
+@pytest.mark.integration
+def test_colab_device_probe_reports_preflight_selection(project_root: Path):
+    blender = discover_blender()
+    completed = subprocess.run(
+        [
+            str(blender),
+            "--background",
+            "--factory-startup",
+            "--python",
+            str(project_root / "blender" / "probe_devices.py"),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=240,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stderr[-2000:]
+    marker = "AI3D_DEVICES_JSON "
+    payload = next(
+        (line[len(marker) :] for line in completed.stdout.splitlines() if line.startswith(marker)),
+        None,
+    )
+    assert payload is not None, completed.stdout[-2000:]
+    report = json.loads(payload)
+    assert report["blender_version"]
+    assert "NONE" in report["available_compute_types"]
+    selection = report["auto_selection"]
+    assert selection["requested"] == "auto"
+    assert selection["actual"] in ("GPU", "CPU")
+    if selection["actual"] == "CPU":
+        assert selection["fallback"] is True
+    else:
+        assert selection["gpu_names"]
+    for device in report.get("gpu_devices", []):
+        assert {"backend", "name", "type", "use"} <= set(device)

@@ -46,6 +46,11 @@ def test_colab_notebook_contains_required_workflow(project_root: Path):
         "shutil.make_archive",
         "AI3D_BLENDER_BIN",
         "--unshallow",
+        "auto_selection",
+        "print_gpu_status",
+        "GPU status before render",
+        "GPU status after render",
+        "-u",
     ):
         assert expected in source, expected
     assert "git\", \"clone" in source
