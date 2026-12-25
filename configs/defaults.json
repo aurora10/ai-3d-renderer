@@ -9,7 +9,10 @@
   "blender": {
     "minimum_version": "3.6.0",
     "max_version_exclusive": "4.0.0",
-    "env_vars": ["AI3D_BLENDER_BIN", "BLENDER_BIN"],
+    "env_vars": [
+      "AI3D_BLENDER_BIN",
+      "BLENDER_BIN"
+    ],
     "search_globs": [
       "~/Applications/Blender*/Blender.app/Contents/MacOS/Blender",
       "~/Applications/Blender-*/Blender.app/Contents/MacOS/Blender",
@@ -51,7 +54,11 @@
   "normals": {
     "space": "world",
     "encoding": "XYZ surface normal in (-1, 1), 16-bit float EXR",
-    "background_value": [0.0, 0.0, 0.0]
+    "background_value": [
+      0.0,
+      0.0,
+      0.0
+    ]
   },
   "passes": {
     "rgb": true,
@@ -65,8 +72,6 @@
     "branch": "main",
     "blender_version": "3.6.23",
     "linux_x64_url": "https://download.blender.org/release/Blender3.6/blender-3.6.23-linux-x64.tar.xz",
-    "linux_x64_sha256": "0e9a18af4d0060b825e9617e24a775f759e0f9f67271c062f3d53a539030af00",
-    "default_scene": "examples/sports_car_reference_5s.json",
-    "default_profile": "reference"
+    "linux_x64_sha256": "0e9a18af4d0060b825e9617e24a775f759e0f9f67271c062f3d53a539030af00"
   }
 }

@@ -200,7 +200,7 @@ If a render fails after it starts or exceeds the configured timeout, the pipelin
 
 ```text
 .venv/bin/python -m pytest -q
-61 passed in 74.21s
+64 passed in 45.18s
 ```
 
 The tests include:
@@ -208,12 +208,14 @@ The tests include:
 - Schema validation, defaults, invalid objects, invalid animations, missing cameras and unsafe import paths.
 - Animation timing, keyframes, easing, object placement, multiple sequences, visibility, camera targeting, dolly and orthographic cameras.
 - Planner and profile selection, Cycles device planning, fallback ordering and output-directory safety.
+- Validation and profile-based planning for the 13-second monkey story, including its generated model files.
+- Scene selection from the newest scene-changing Git commit, including a fallback past documentation commits and rejection of ambiguous multi-scene commits.
 - Blender discovery and version validation.
 - A real six-frame, 128 × 72 render with a custom mesh, an imported OBJ model, all passes, a moving camera target, dolly movement and a visibility change.
 - A real six-frame Cycles render with `cycles_device=auto`, checking the requested/actual device and CPU fallback metadata. On this Mac it selected CPU.
 - Sequence counts, dimensions, EXR channel types, manifest contents, H.264 encoding and a full video decode.
 - The 60-frame demo output tree when generated locally.
-- Notebook structure, code-cell compilation, required workflow cells and absence of embedded credentials.
+- Notebook structure, code-cell compilation, automatic scene selection, fixed settings and absence of embedded credentials.
 
 The integration tests start the real Blender and FFmpeg programs. They are not mocks or precomputed fixtures.
 
@@ -229,9 +231,9 @@ The local default remains Eevee for RGB and Cycles on the CPU for the data passe
 
 On this Mac, a direct test of `--cycles-device auto` completed and reported `actual: CPU`, `fallback: true`. The Blender probe exposed only the Metal device for the integrated Intel GPU, which this project does not select. There is no CUDA/OptiX-capable Blender device here, so the actual NVIDIA render path was not executed; that must be checked in the first Colab GPU run.
 
-The Colab notebook (`notebooks/colab_gpu_render.ipynb`) clones the GitHub repository, installs Blender 3.6.23 for Linux after checking its SHA-256, probes CUDA/OptiX, runs the existing validation and rendering commands, shows a summary, and offers a ZIP download. The notebook uses Cycles for RGB because Eevee needs a display/OpenGL context that headless Colab does not reliably provide. FFmpeg edge detection and H.264 encoding remain on the CPU. The repository must be public; no GitHub token is stored or requested.
+The Colab notebook (`notebooks/colab_gpu_render.ipynb`) clones the GitHub repository with full history, installs Blender 3.6.23 for Linux after checking its SHA-256, probes CUDA/OptiX, runs the existing validation and rendering commands, shows a summary, and offers a ZIP download. It automatically selects the scene changed by the newest scene-changing commit under `examples/` and uses a fixed `reference` profile. There are no per-render scene, output or profile fields. The notebook uses Cycles for RGB because Eevee needs a display/OpenGL context that headless Colab does not reliably provide. FFmpeg edge detection and H.264 encoding remain on the CPU. The repository must be public; no GitHub token is stored or requested.
 
-The notebook's code cells are compile-checked by the test suite, and the CPU fallback is exercised by a real render test. The Blender Linux install, checksum check, device probe and CPU fallback render were also run in a Debian 13 container (not Colab itself). All 12 notebook cells were executed there against a local GitHub-style Git repository; the notebook cloned the project, installed Blender, rendered the test scene and created the ZIP with no error outputs. It was not executed inside the real Colab UI, and no NVIDIA GPU was available to test a CUDA/OptiX render. Those are the remaining validation gaps.
+The notebook's code cells are compile-checked by the test suite, and the scene-selection logic has Git-repository tests. The Blender Linux install, checksum check, device probe and CPU fallback render were also run in a Debian 13 container (not Colab itself). All 13 notebook cells were executed there against a local two-commit Git repository; the latest commit added one scene, the notebook selected it without edited settings, installed Blender, rendered the test scene and created the ZIP with no error outputs. It was not executed inside the real Colab UI, and no NVIDIA GPU was available to test a CUDA/OptiX render. Those are the remaining validation gaps.
 
 ## Reproduce the measurements
 

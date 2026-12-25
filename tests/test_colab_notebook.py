@@ -30,11 +30,11 @@ def test_colab_notebook_contains_required_workflow(project_root: Path):
     for expected in (
         "REPO_URL",
         "PROJECT_DIR",
-        "SCENE_JSON",
-        "OUTPUT_DIR",
         "RENDER_PROFILE",
-        "PREFER_GPU",
-        "MAKE_ZIP",
+        "latest-scene",
+        "SELECTED_SCENE",
+        "SCENE_PATH",
+        "OUTPUT_PATH",
         "nvidia-smi",
         "probe_devices.py",
         "--engine",
@@ -45,10 +45,16 @@ def test_colab_notebook_contains_required_workflow(project_root: Path):
         "files.download",
         "shutil.make_archive",
         "AI3D_BLENDER_BIN",
+        "--unshallow",
     ):
         assert expected in source, expected
     assert "git\", \"clone" in source
     assert "linux_x64_sha256" in source
+    # The scene, output directory and profile are not editable form settings.
+    assert "# @param" not in source
+    for removed in ("SCENE_JSON =", "OUTPUT_DIR =", "PREFER_GPU", "MAKE_ZIP", "OVERWRITE_OUTPUT"):
+        assert removed not in source
+    assert 'RENDER_PROFILE = "reference"' in source
     # The notebook must not act as a Git client that commits or uploads results.
     assert "git\", \"commit" not in source
     assert "git\", \"push" not in source
@@ -57,7 +63,7 @@ def test_colab_notebook_contains_required_workflow(project_root: Path):
     assert "GITHUB_TOKEN" not in source
 
 
-def test_colab_notebook_defaults_match_project_config(project_root: Path):
+def test_colab_notebook_bootstrap_matches_project_config(project_root: Path):
     notebook = json.loads(
         (project_root / "notebooks" / "colab_gpu_render.ipynb").read_text(encoding="utf-8")
     )
@@ -67,8 +73,7 @@ def test_colab_notebook_defaults_match_project_config(project_root: Path):
 
     assert colab["repository_url"] in settings_source
     assert colab["branch"] in settings_source
-    assert colab["default_scene"] in settings_source
-    assert colab["default_profile"] in settings_source
+    assert 'RENDER_PROFILE = "reference"' in settings_source
     assert colab["blender_version"] == "3.6.23"
     assert re.fullmatch(r"[0-9a-f]{64}", colab["linux_x64_sha256"])
     assert colab["linux_x64_url"].endswith(f"blender-{colab['blender_version']}-linux-x64.tar.xz")
@@ -95,3 +100,5 @@ def test_colab_related_cli_flags_parse():
     )
     assert validated.engine == "cycles"
     assert validated.cycles_device == "cuda"
+    latest = parser.parse_args(["latest-scene"])
+    assert latest.repo is None

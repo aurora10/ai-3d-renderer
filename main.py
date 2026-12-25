@@ -24,6 +24,7 @@ from orchestrator.pipeline import (
     render_scene,
     validate_scene,
 )
+from orchestrator.scene_selection import SceneSelectionError, select_latest_scene
 from orchestrator.validator import SceneValidationError
 from orchestrator.verify import VerificationError
 from scene_engine.planner import PlanningError, build_render_plan
@@ -87,6 +88,17 @@ def command_validate(args: argparse.Namespace) -> int:
     )
     _print_scene_summary(validated, plan)
     print("Validation: OK")
+    return 0
+
+
+def command_latest_scene(args: argparse.Namespace) -> int:
+    repo = _project_path(args.repo, PROJECT_ROOT)
+    try:
+        selection = select_latest_scene(repo)
+    except SceneSelectionError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    print(json.dumps(selection, indent=2))
     return 0
 
 
@@ -247,6 +259,13 @@ def build_parser() -> argparse.ArgumentParser:
     demo.add_argument("--overwrite", action="store_true", help="Replace previous demo outputs")
     demo.set_defaults(func=command_demo)
 
+    latest_scene = sub.add_parser(
+        "latest-scene",
+        help="Print the scene changed by the newest scene-changing commit (for the Colab workflow)",
+    )
+    latest_scene.add_argument("--repo", default=None, help="Git repository (default: project root)")
+    latest_scene.set_defaults(func=command_latest_scene)
+
     inspect = sub.add_parser("inspect", help="Print hardware and software details relevant to rendering")
     inspect.set_defaults(func=command_inspect)
 
@@ -266,7 +285,7 @@ def main(argv: list[str] | None = None) -> int:
     except SceneValidationError as exc:
         print(str(exc), file=sys.stderr)
         return 1
-    except (PipelineError, BlenderError, PlanningError, VerificationError, MediaError, OutputDirectoryError, FileExistsError, PermissionError, OSError) as exc:
+    except (PipelineError, BlenderError, PlanningError, VerificationError, MediaError, OutputDirectoryError, SceneSelectionError, FileExistsError, PermissionError, OSError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     except KeyboardInterrupt:

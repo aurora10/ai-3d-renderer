@@ -1,4 +1,17 @@
-# Third-party model credits
+# Model credits
+
+## Locally generated story assets (`assets/models/story/`)
+
+These files are original to this project:
+
+- `monkey_a_climb.glb`, `monkey_a_ground.glb`, `monkey_a_ride.glb`: the first monkey in three poses.
+- `monkey_b_ride.glb`: the darker second monkey.
+- `tree.glb`, `banana.glb`, `storm_cloud.glb`: scenery and props.
+- `motorcycle_body.glb`, `motorcycle_wheel.glb`: the red motorcycle.
+
+They were generated with Blender 3.6.23 by [`tools/build_story_assets.py`](../../tools/build_story_assets.py). The monkey heads use Blender's built-in Suzanne mesh; the bodies, limbs, tails, vehicles, banana, clouds and tree are procedural geometry with plain materials. No external model, texture or download was used for these files.
+
+[`tools/build_story_scene.py`](../../tools/build_story_scene.py) builds the story scene JSON. The scene is `examples/monkey_motorcycle_story.json`.
 
 ## McLaren 720S (`mclaren_720s_blue.glb`)
 

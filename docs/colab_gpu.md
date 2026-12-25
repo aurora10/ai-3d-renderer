@@ -1,6 +1,6 @@
 # Render on a Google Colab GPU
 
-Use the local Mac for authoring and quick checks. Push the project to GitHub, open one notebook in Google Colab, and let a rented NVIDIA GPU render the final frames. This keeps the local workflow unchanged while moving the slow renders to a faster machine.
+Use the local Mac to create and validate scenes. Push each new scene to GitHub, open one notebook in Google Colab, and let a rented NVIDIA GPU render the final frames. The notebook selects the newest scene changed under `examples/`; no scene path or render setting needs to be edited in Colab.
 
 The helper notebook is [`notebooks/colab_gpu_render.ipynb`](../notebooks/colab_gpu_render.ipynb). The guide here explains the full round trip.
 
@@ -43,14 +43,33 @@ git commit -m "Add Colab GPU rendering workflow"
 git push origin main
 ```
 
-Before the commit, use `git status --short` to confirm that `output/`, `.venv/`, ZIP files and any secrets are absent. If the repository is private, make it public before using this notebook. If you use a fork, change `REPO_URL` in the notebook's settings cell.
+Before the commit, use `git status --short` to confirm that `output/`, `.venv/`, ZIP files and any secrets are absent. If the repository is private, make it public before using this notebook. If you use a fork, edit the fixed `REPO_URL` in the notebook's first code cell.
 
 The notebook needs these files in the pushed branch:
 
 - `main.py` and the `orchestrator/`, `scene_engine/`, `blender/`, `adapters/` and `configs/` folders.
-- `examples/sports_car_reference_5s.json` and its dependency `assets/models/mclaren_720s_blue.glb`, if you keep the default scene.
 - `blender/probe_devices.py`, which reports the devices Blender can see.
 - `notebooks/colab_gpu_render.ipynb`.
+
+### Every later scene
+
+The usual workflow is three steps:
+
+```bash
+# 1. Create or edit one scene under examples/, for example:
+#    examples/scene_2026_12_26.json
+
+# 2. Commit and push that one scene file.
+git add examples/scene_2026_12_26.json
+git commit -m "Add next render scene"
+git push origin main
+
+# 3. Rerun all cells in the Colab notebook.
+```
+
+The notebook reads Git history, so you do not update the notebook. A push that changes more than one scene file stops the run with a message; push one scene per commit. If a later push changes only documentation or code, the most recent scene change is still selected.
+
+Scene files belong under `examples/`. The selector ignores JSON outside that folder. Imported-model files should be committed with the scene (normally under `assets/models/`).
 
 ## 2. Open the notebook in Colab
 
@@ -62,37 +81,37 @@ If you use a fork, replace the owner and repository name in that URL. You can al
 
 Then choose **Runtime → Change runtime type → T4 GPU** (or another GPU) and click **Connect**. If the notebook reconnects later, confirm the runtime still has a GPU.
 
-## 3. Set the render
+## 3. Automatic scene selection
 
-The first code cell is a form. It controls:
+There is no scene or render form. The fixed settings are:
 
-| Field | Default | Meaning |
-|---|---|---|
-| `REPO_URL` | `https://github.com/aurora10/ai-3d-renderer.git` | GitHub clone URL |
-| `BRANCH` | `main` | Branch to clone |
-| `PROJECT_DIR` | `/content/ai-3d-renderer` | Temporary checkout path in Colab |
-| `SCENE_JSON` | `examples/sports_car_reference_5s.json` | Scene to validate and render |
-| `OUTPUT_DIR` | `output/colab_runs/reference_5s` | Where outputs are written; relative is fine |
-| `RENDER_PROFILE` | `reference` | `draft` for speed or `reference` for quality |
-| `PREFER_GPU` | `True` | Request `auto`: CUDA, then OptiX, then CPU |
-| `MAKE_ZIP` | `True` | Create a downloadable archive |
-| `OVERWRITE_OUTPUT` | `True` | Replace generated files in an existing output folder |
+| Setting | Value |
+|---|---|
+| Repository | `https://github.com/aurora10/ai-3d-renderer.git` |
+| Branch | `main` |
+| Render profile | `reference` |
+| Cycles device | `auto` |
+| Output folder | `output/colab_runs/<scene file stem>` |
+| ZIP | always created |
 
-The scene file is resolved inside the cloned repository. To render one of your own scenes, commit it to the repository first, or upload it after the clone into a path below `PROJECT_DIR`, and put that relative path in `SCENE_JSON`.
+The notebook runs `python3 main.py latest-scene` after cloning. That command uses Git history to find the most recent commit that added or edited a scene JSON under `examples/`. It then prints the selected path, commit, and commit subject.
+
+If a commit adds one scene and edits an older scene, the newly added scene is selected. If it changes multiple scenes in an unavoidable way, such as adding two new scenes at once, the notebook stops before rendering. To fix that, put each scene in its own commit.
 
 ## 4. Run the notebook
 
 Run the cells from top to bottom. The notebook does the following:
 
-1. Clones the repository, or updates an existing checkout with `git pull --ff-only`.
-2. Runs `nvidia-smi` to list the NVIDIA GPU.
-3. Installs FFmpeg, the small Blender runtime libraries, and the project's `requirements.txt`.
-4. Downloads the official Blender **3.6.23** Linux x64 archive, checks its SHA-256 digest, and extracts it under `/content`.
-5. Runs `blender/probe_devices.py` to list the CUDA and OptiX devices Blender can see.
-6. Runs the existing `main.py validate` command.
-7. Runs the existing `main.py render` command with `--engine cycles --cycles-device auto`, after which the project writes all passes and encodes the video.
-8. Shows the manifest summary and an inline preview.
-9. Creates a ZIP of the output folder and asks Colab to download it.
+1. Clones the repository with full history, or unshallows/fetches an existing checkout and pulls it.
+2. Selects the latest scene change automatically.
+3. Runs `nvidia-smi` to list the NVIDIA GPU.
+4. Installs FFmpeg, the small Blender runtime libraries, and the project's `requirements.txt`.
+5. Downloads the official Blender **3.6.23** Linux x64 archive, checks its SHA-256 digest, and extracts it under `/content`.
+6. Runs `blender/probe_devices.py` to list the CUDA and OptiX devices Blender can see.
+7. Runs the existing `main.py validate` command.
+8. Runs the existing `main.py render` command with `--engine cycles --cycles-device auto --profile reference`.
+9. Shows the manifest summary and an inline preview.
+10. Creates a ZIP of the output folder and asks Colab to download it.
 
 If `nvidia-smi` shows a GPU but Blender cannot use it, the notebook still finishes. Cycles reports the requested and actual device in `manifest.json` under `render.cycles_device`. When the requested device is not available, `render.gpu_fallback` is `true` and the reason is recorded.
 
@@ -113,16 +132,16 @@ Unzip it locally:
 
 ```bash
 mkdir -p "$HOME/Desktop/colab_render"
-unzip /path/to/reference_5s_YYYYMMDDTHHMMSSZ.zip -d "$HOME/Desktop/colab_render"
+unzip /path/to/<scene_stem>_YYYYMMDDTHHMMSSZ.zip -d "$HOME/Desktop/colab_render"
 ```
 
 Colab storage is temporary. Download the ZIP before the runtime is reset or disconnected.
 
 ## Testing status
 
-- The local test suite (61 tests) passes on this Mac. It includes a real six-frame Cycles render that requests `auto`, confirms the recorded device, and completes on the CPU fallback.
+- The local test suite (64 tests) passes on this Mac. It includes a real six-frame Cycles render that requests `auto`, confirms the recorded device, and completes on the CPU fallback.
 - The Linux setup was exercised in a Debian 13 container (not Colab itself): FFmpeg, the Blender 3.6.23 Linux download, its SHA-256 check, Blender startup, the device probe, validation, and a full six-frame render with CPU fallback. That run has no NVIDIA device.
-- All 12 notebook cells were also executed end to end in that container against a local GitHub-style `file://` Git repository. The notebook cloned the project, installed Blender, validated and rendered the test scene, displayed the result, and created the ZIP with no error outputs. The clone cell used a local repository because the project code had not yet been pushed to the real GitHub remote. The device was the CPU fallback.
+- All 13 notebook cells were executed end to end in that container against a local `file://` Git repository with a two-commit history. The latest commit added one test scene. The notebook selected that scene with no edited settings, installed Blender, rendered it, displayed the summary and created the ZIP with no error outputs. The device was the CPU fallback.
 - **Not yet tested:** an actual CUDA/OptiX render on a T4 or other NVIDIA GPU, and full notebook execution inside the real Colab interface (as opposed to the Debian container). Those require a GPU-enabled Colab runtime. The first real run should be checked against the manifest device fields above. The GitHub clone URL itself needs the pushed repository; the configured remote is `https://github.com/aurora10/ai-3d-renderer.git`.
 
 ## Limits and things that stay on the CPU
@@ -141,7 +160,7 @@ Colab storage is temporary. Download the ZIP before the runtime is reset or disc
 
 In the manifest:
 
-- `render.cycles_device.requested` is `auto` when `PREFER_GPU` is on.
+- `render.cycles_device.requested` is `auto`.
 - `render.cycles_device.actual` is `GPU` or `CPU`.
 - `render.cycles_device.backend` is `CUDA`, `OPTIX`, or `CPU`.
 - `render.cycles_device.gpu_names` lists the selected GPU(s).
@@ -157,9 +176,10 @@ If those fields show GPU, the render used the NVIDIA card. If they show CPU, rea
 | The clone cell fails | Is the repository public, is the branch pushed, and does `REPO_URL` point to it? The notebook refuses to prompt for credentials. |
 | `nvidia-smi` reports no GPU | Change the Colab runtime type to GPU and reconnect. A CPU runtime can still render with the fallback. |
 | Blender sees no CUDA/OptiX device | Check the probe output above the render. The manifest's `render.cycles_device.reason` says why Cycles used CPU. Reconnect a GPU runtime if needed. |
-| The scene is not found | The path must be relative to the cloned project. Commit the scene, or upload it below `/content/ai-3d-renderer` and use that relative path. |
-| The render says the output directory is not empty | Set `OVERWRITE_OUTPUT` to true or choose a new `OUTPUT_DIR`. The normal command refuses to replace unknown or existing files. |
-| A failed render takes a long time | The project's own fallback chain may retry with CPU and the Draft profile. Inspect the console and `render.fallback_history`. Set `PREFER_GPU` to false to skip the GPU request on a known CPU-only runtime. |
+| The notebook says no scene was found | Add a scene `.json` under `examples/`, commit it, and push it. Files outside `examples/` are not considered. |
+| The notebook says more than one scene changed | The newest scene-changing commit contains several scene files. Push each scene in its own commit. |
+| The notebook picked the wrong scene | The selected scene is the one changed in the most recent scene-changing commit. Push the scene you want in a newer commit. |
+| A failed render takes a long time | The project's own fallback chain may retry with CPU and the Draft profile. Inspect the console and `render.fallback_history`. |
 | Eevee would be faster locally | Keep local rendering for Eevee. In Colab the notebook uses Cycles for RGB, which is what makes the GPU path possible. |
-| The ZIP is missing | Make sure `MAKE_ZIP` is checked. The archive is in `/content/ai3d_zips/` and can be downloaded from the Colab Files pane. |
+| The ZIP is missing | Check the last notebook cell's output. The archive is in `/content/ai3d_zips/` and can also be downloaded from the Colab Files pane. |
 | The Colab VM disconnected | A running cell and its files may be lost. Rerun the notebook and let it render again; no state is kept on the local Mac. |
