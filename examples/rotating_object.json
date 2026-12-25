@@ -1,0 +1,73 @@
+{
+  "version": "1.0",
+  "metadata": {"title": "Rotating object with visibility change"},
+  "scene": {
+    "name": "rotating_object",
+    "duration": 2.0,
+    "fps": 12,
+    "resolution": {"width": 320, "height": 180},
+    "render_profile": "draft",
+    "world": {"color": "#1d2029", "strength": 0.3}
+  },
+  "materials": {
+    "torus": {"base_color": "#e27878", "roughness": 0.45, "metallic": 0.15},
+    "marker": {"base_color": "#7fd1ff", "roughness": 0.35},
+    "floor": {"base_color": "#3d4450", "roughness": 0.9}
+  },
+  "objects": [
+    {
+      "id": "floor",
+      "type": "plane",
+      "params": {"size": 12.0},
+      "material": "floor"
+    },
+    {
+      "id": "ring",
+      "type": "torus",
+      "params": {"major_radius": 1.0, "minor_radius": 0.28, "major_segments": 48, "minor_segments": 16},
+      "position": [0.0, 0.0, 1.1],
+      "rotation": [18.0, 0.0, 0.0],
+      "material": "torus",
+      "animation": [
+        {
+          "property": "rotation",
+          "start": 0.0,
+          "end": 2.0,
+          "from": [18.0, 0.0, 0.0],
+          "to": [18.0, 360.0, 0.0],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "marker",
+      "type": "sphere",
+      "params": {"radius": 0.22, "segments": 24, "rings": 12},
+      "position": [0.0, 0.0, 2.0],
+      "material": "marker",
+      "visible": true,
+      "animation": [
+        {
+          "property": "visibility",
+          "start": 0.0,
+          "end": 0.6,
+          "from": false,
+          "to": true,
+          "easing": "step"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "type": "orthographic",
+    "ortho_scale": 4.2,
+    "position": [0.0, -6.0, 2.6],
+    "clip_start": 0.1,
+    "clip_end": 50.0,
+    "target": {"type": "point", "position": [0.0, 0.0, 1.1]}
+  },
+  "lights": [
+    {"id": "key", "type": "sun", "rotation": [55.0, 0.0, 35.0], "energy": 3.0},
+    {"id": "fill", "type": "area", "position": [-3.0, -2.0, 4.0], "rotation": [55.0, 0.0, -25.0], "energy": 90.0, "size": 3.0}
+  ]
+}

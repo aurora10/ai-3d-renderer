@@ -1,0 +1,53 @@
+{
+  "version": "1.0",
+  "metadata": {"title": "Simple linear movement"},
+  "scene": {
+    "name": "simple_movement",
+    "duration": 3.0,
+    "fps": 12,
+    "resolution": {"width": 320, "height": 180},
+    "render_profile": "draft",
+    "world": {"color": "#222833", "strength": 0.35}
+  },
+  "materials": {
+    "floor": {"base_color": "#59606b", "roughness": 0.9},
+    "box": {"base_color": "#f0b35b", "roughness": 0.5}
+  },
+  "objects": [
+    {
+      "id": "floor",
+      "type": "plane",
+      "params": {"size": 12.0},
+      "material": "floor"
+    },
+    {
+      "id": "box",
+      "type": "cube",
+      "params": {"size": 1.0},
+      "position": [-1.2, 0.0, 0.55],
+      "material": "box",
+      "animation": [
+        {
+          "property": "location",
+          "start": 0.0,
+          "end": 3.0,
+          "from": [-1.2, 0.0, 0.55],
+          "to": [1.2, 0.0, 0.55],
+          "easing": "ease_in_out"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "type": "perspective",
+    "position": [0.0, -5.6, 2.6],
+    "focal_length": 35.0,
+    "clip_start": 0.1,
+    "clip_end": 50.0,
+    "target": {"type": "point", "position": [0.0, 0.0, 0.55]}
+  },
+  "lights": [
+    {"id": "sun", "type": "sun", "rotation": [48.0, 0.0, 20.0], "energy": 3.0},
+    {"id": "fill", "type": "area", "position": [-3.0, -2.0, 4.0], "rotation": [60.0, 0.0, -30.0], "energy": 80.0, "size": 3.0}
+  ]
+}

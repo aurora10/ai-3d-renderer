@@ -1,0 +1,108 @@
+{
+  "draft": {
+    "label": "Draft",
+    "description": "Fast structural preview for iteration and timing checks.",
+    "resolution": {"width": 512, "height": 288},
+    "fps": 12,
+    "engine": "eevee",
+    "pass_engine": "cycles",
+    "eevee": {
+      "taa_render_samples": 8,
+      "use_gtao": false,
+      "use_soft_shadows": false,
+      "use_shadow_high_bitdepth": false,
+      "use_bloom": false,
+      "use_ssr": false,
+      "use_motion_blur": false
+    },
+    "cycles": {
+      "device": "cpu",
+      "pass_samples": 2,
+      "rgb_samples": 8,
+      "max_bounces": 2
+    },
+    "color_management": {
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    "film_transparent": false,
+    "motion_blur": false,
+    "rgb": {
+      "file_format": "PNG",
+      "color_mode": "RGB",
+      "color_depth": "8",
+      "compression": 40
+    },
+    "depth": {
+      "file_format": "OPEN_EXR",
+      "color_depth": "32",
+      "exr_codec": "ZIP"
+    },
+    "normals": {
+      "file_format": "OPEN_EXR",
+      "color_depth": "16",
+      "exr_codec": "ZIP"
+    },
+    "masks": {
+      "index_format": "OPEN_EXR",
+      "index_color_depth": "32",
+      "mask_format": "PNG",
+      "mask_color_depth": "8"
+    }
+  },
+  "reference": {
+    "label": "Reference",
+    "description": "Higher-resolution reference frames with basic shadows and anti-aliasing.",
+    "resolution": {"width": 1280, "height": 720},
+    "fps": 24,
+    "engine": "eevee",
+    "pass_engine": "cycles",
+    "eevee": {
+      "taa_render_samples": 32,
+      "use_gtao": true,
+      "use_soft_shadows": true,
+      "use_shadow_high_bitdepth": true,
+      "use_bloom": false,
+      "use_ssr": false,
+      "use_motion_blur": false
+    },
+    "cycles": {
+      "device": "cpu",
+      "pass_samples": 4,
+      "rgb_samples": 32,
+      "max_bounces": 4
+    },
+    "color_management": {
+      "view_transform": "Standard",
+      "look": "None",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    "film_transparent": false,
+    "motion_blur": false,
+    "rgb": {
+      "file_format": "PNG",
+      "color_mode": "RGB",
+      "color_depth": "8",
+      "compression": 40
+    },
+    "depth": {
+      "file_format": "OPEN_EXR",
+      "color_depth": "32",
+      "exr_codec": "ZIP"
+    },
+    "normals": {
+      "file_format": "OPEN_EXR",
+      "color_depth": "16",
+      "exr_codec": "ZIP"
+    },
+    "masks": {
+      "index_format": "OPEN_EXR",
+      "index_color_depth": "32",
+      "mask_format": "PNG",
+      "mask_color_depth": "8"
+    }
+  }
+}

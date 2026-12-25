@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "metadata": {"title": "Integration fixture"},
+  "scene": {
+    "name": "integration",
+    "duration": 0.5,
+    "fps": 12,
+    "resolution": {"width": 128, "height": 72},
+    "render_profile": "draft",
+    "world": {"color": "#202633", "strength": 0.4}
+  },
+  "materials": {
+    "ground": {"base_color": "#555555", "roughness": 0.9},
+    "box": {"base_color": "#ee9944", "roughness": 0.5},
+    "ball": {"base_color": "#55aaff", "roughness": 0.5},
+    "pyr": {"base_color": "#dd66aa", "roughness": 0.6},
+    "imp": {"base_color": "#66cc88", "roughness": 0.55}
+  },
+  "objects": [
+    {"id": "ground", "type": "plane", "params": {"size": 10.0}, "material": "ground"},
+    {
+      "id": "box", "type": "cube", "params": {"size": 0.9}, "position": [-0.9, 0.0, 0.5], "material": "box",
+      "animation": [{"property": "location", "start": 0.0, "end": 0.5, "from": [-0.9, 0.0, 0.5], "to": [0.9, 0.0, 0.5], "easing": "linear"}]
+    },
+    {
+      "id": "ball", "type": "sphere", "params": {"radius": 0.45, "segments": 16, "rings": 8},
+      "position": [-1.8, 0.4, 0.5], "material": "ball", "shading": "flat",
+      "animation": [
+        {"property": "rotation", "start": 0.0, "end": 0.5, "from": [0.0, 0.0, 0.0], "to": [0.0, 360.0, 0.0], "easing": "linear"},
+        {"property": "visibility", "start": 0.0, "end": 0.25, "from": false, "to": true, "easing": "step"}
+      ]
+    },
+    {
+      "id": "pyramid", "type": "custom_mesh",
+      "params": {"vertices": [[-0.4,-0.4,0],[0.4,-0.4,0],[0.4,0.4,0],[-0.4,0.4,0],[0,0,0.8]],
+                 "faces": [[0,1,2,3],[0,1,4],[1,2,4],[2,3,4],[3,0,4]]},
+      "position": [0.0, 1.0, 0.4], "material": "pyr"
+    },
+    {
+      "id": "imported", "type": "imported_model", "params": {"path": "import_cube.obj"},
+      "position": [1.8, 0.3, 0.4], "rotation": [0.0, 20.0, 0.0], "scale": [0.55, 0.55, 0.55], "material": "imp"
+    }
+  ],
+  "camera": {
+    "type": "perspective", "position": [0.0, -5.5, 2.4], "focal_length": 35.0,
+    "clip_start": 0.1, "clip_end": 50.0,
+    "target": {"type": "object", "object": "box", "offset": [0.0, 0.0, 0.2]},
+    "animation": [{"property": "dolly", "start": 0.0, "end": 0.5, "from": 0.0, "to": 0.8, "easing": "ease_in_out"}]
+  },
+  "lights": [
+    {"id": "sun", "type": "sun", "rotation": [50.0, 0.0, 30.0], "energy": 3.0},
+    {"id": "fill", "type": "area", "position": [-3.0, -2.0, 4.0], "rotation": [60.0, 0.0, -30.0], "energy": 80.0, "size": 3.0}
+  ]
+}

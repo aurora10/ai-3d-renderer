@@ -1,0 +1,3 @@
+# Runtime needs only Python's standard library, Blender (embedded Python + bpy),
+# and FFmpeg/FFprobe.  pytest is used for the automated tests only.
+pytest>=7.4,<9

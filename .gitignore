@@ -1,0 +1,27 @@
+# Local Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.egg-info/
+
+# Credentials must never be committed
+.env
+.env.*
+*.pem
+
+# Generated render artifacts and temporary work files
+output/
+.work/
+*.zip
+*.tmp
+*.log
+
+# Colab / notebook checkpoints
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# A user-supplied reference image with no clear licence.
+# The 3D model and its licence are kept; this reference image stays local.
+assets/models/reference_supercar_wireframe.jpg

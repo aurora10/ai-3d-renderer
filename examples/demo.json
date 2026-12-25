@@ -1,0 +1,141 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Five-second structural demo",
+    "description": "Ground, moving cube, rotating sphere, scaling cylinder and a forward-moving camera."
+  },
+  "scene": {
+    "name": "demo",
+    "description": "Mandatory five-second demonstration for the local 3D pre-rendering engine.",
+    "duration": 5.0,
+    "fps": 12,
+    "resolution": {"width": 512, "height": 288},
+    "render_profile": "draft",
+    "world": {"color": "#1b2230", "strength": 0.3},
+    "units": {"system": "metric", "scale_length": 1.0},
+    "coordinate_system": "right_handed_z_up"
+  },
+  "materials": {
+    "ground": {"base_color": "#414957", "roughness": 0.92, "metallic": 0.0},
+    "cube": {"base_color": "#e6a23c", "roughness": 0.55, "metallic": 0.0},
+    "sphere": {"base_color": "#4aa3df", "roughness": 0.5, "metallic": 0.0},
+    "cylinder": {"base_color": "#74c476", "roughness": 0.58, "metallic": 0.0}
+  },
+  "objects": [
+    {
+      "id": "ground",
+      "type": "plane",
+      "params": {"size": 20.0},
+      "position": [0.0, 0.0, 0.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "material": "ground"
+    },
+    {
+      "id": "cube",
+      "type": "cube",
+      "params": {"size": 1.0},
+      "position": [-1.25, 0.0, 0.55],
+      "rotation": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "material": "cube",
+      "animation": [
+        {
+          "property": "location",
+          "start": 0.0,
+          "end": 5.0,
+          "from": [-1.25, 0.0, 0.55],
+          "to": [1.25, 0.0, 0.55],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "sphere",
+      "type": "sphere",
+      "params": {"radius": 0.5, "segments": 32, "rings": 16},
+      "position": [-2.45, 0.45, 0.55],
+      "rotation": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "material": "sphere",
+      "shading": "flat",
+      "animation": [
+        {
+          "property": "rotation",
+          "start": 0.0,
+          "end": 5.0,
+          "from": [0.0, 0.0, 0.0],
+          "to": [0.0, 360.0, 0.0],
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "cylinder",
+      "type": "cylinder",
+      "params": {"radius": 0.35, "depth": 1.0, "vertices": 32},
+      "position": [2.4, 0.5, 0.6],
+      "rotation": [0.0, 0.0, 0.0],
+      "scale": [0.85, 0.85, 0.6],
+      "material": "cylinder",
+      "animation": [
+        {
+          "property": "scale",
+          "start": 0.0,
+          "end": 5.0,
+          "from": [0.85, 0.85, 0.6],
+          "to": [1.1, 1.1, 1.2],
+          "easing": "ease_in_out"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "id": "camera",
+    "type": "perspective",
+    "position": [0.0, -7.2, 2.8],
+    "rotation": [75.0, 0.0, 0.0],
+    "focal_length": 35.0,
+    "clip_start": 0.1,
+    "clip_end": 100.0,
+    "target": {"type": "point", "position": [0.0, 0.0, 0.75]},
+    "animation": [
+      {
+        "property": "location",
+        "start": 0.0,
+        "end": 5.0,
+        "from": [0.0, -7.2, 2.8],
+        "to": [0.0, -6.0, 2.3],
+        "easing": "ease_in_out"
+      }
+    ]
+  },
+  "lights": [
+    {
+      "id": "key_sun",
+      "type": "sun",
+      "position": [4.0, -6.0, 8.0],
+      "rotation": [50.0, 0.0, 25.0],
+      "color": "#fff4e0",
+      "energy": 2.8,
+      "shadow": true
+    },
+    {
+      "id": "fill_area",
+      "type": "area",
+      "position": [-4.0, -3.0, 5.0],
+      "rotation": [60.0, 0.0, -30.0],
+      "color": "#dbe7ff",
+      "energy": 140.0,
+      "size": 4.0,
+      "shadow": false
+    }
+  ],
+  "passes": {
+    "rgb": true,
+    "depth": true,
+    "normals": true,
+    "masks": true,
+    "edges": true
+  }
+}

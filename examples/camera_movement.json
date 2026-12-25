@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "metadata": {"title": "Dolly camera following a moving object"},
+  "scene": {
+    "name": "camera_movement",
+    "duration": 4.0,
+    "fps": 12,
+    "resolution": {"width": 320, "height": 180},
+    "render_profile": "draft",
+    "world": {"color": "#20242e", "strength": 0.32}
+  },
+  "materials": {
+    "subject": {"base_color": "#8fd0ff", "roughness": 0.4},
+    "floor": {"base_color": "#454c58", "roughness": 0.9}
+  },
+  "objects": [
+    {
+      "id": "floor",
+      "type": "plane",
+      "params": {"size": 20.0},
+      "material": "floor"
+    },
+    {
+      "id": "subject",
+      "type": "cube",
+      "params": {"size": 1.1},
+      "position": [-1.0, 0.0, 0.8],
+      "material": "subject",
+      "animation": [
+        {
+          "property": "location",
+          "start": 0.0,
+          "end": 4.0,
+          "from": [-1.0, 0.0, 0.8],
+          "to": [1.2, 0.0, 0.8],
+          "easing": "ease_in_out"
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "type": "perspective",
+    "position": [0.0, -6.5, 2.5],
+    "focal_length": 40.0,
+    "clip_start": 0.1,
+    "clip_end": 100.0,
+    "target": {"type": "object", "object": "subject", "offset": [0.0, 0.0, 0.15]},
+    "animation": [
+      {
+        "property": "dolly",
+        "start": 0.0,
+        "end": 4.0,
+        "from": 0.0,
+        "to": 1.4,
+        "easing": "ease_in_out"
+      }
+    ]
+  },
+  "lights": [
+    {"id": "key", "type": "sun", "rotation": [48.0, 0.0, 30.0], "energy": 3.0},
+    {"id": "fill", "type": "area", "position": [-3.0, -2.0, 4.0], "rotation": [60.0, 0.0, -30.0], "energy": 100.0, "size": 3.0}
+  ]
+}
