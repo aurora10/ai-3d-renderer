@@ -3,23 +3,51 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 from typing import Any
 
 import bpy
 
-from scene_engine.materials import color_to_linear
+from scene_engine.materials import _color_space, _resolve_image_path, color_to_linear
 
 
-def build_world(scene: dict[str, Any]) -> Any:
+def build_world(scene: dict[str, Any], *, base_dir: str | Path | None = None) -> Any:
     world_spec = scene.get("scene", {}).get("world", {"color": "#202633", "strength": 0.35})
     world = bpy.data.worlds.new("ai3d_world")
     bpy.context.scene.world = world
     world.use_nodes = True
-    background = world.node_tree.nodes.get("Background")
+    nodes = world.node_tree.nodes
+    links = world.node_tree.links
+    background = nodes.get("Background")
     if background is not None:
-        rgba = color_to_linear(world_spec.get("color", "#202633"))
-        background.inputs["Color"].default_value = rgba
         background.inputs["Strength"].default_value = float(world_spec.get("strength", 0.35))
+        image_value = world_spec.get("image")
+        if image_value:
+            image_path = _resolve_image_path(str(image_value), base_dir)
+            image = bpy.data.images.load(str(image_path), check_existing=False)
+            image.colorspace_settings.name = _color_space(image_path, color_data=True)
+            environment = nodes.new("ShaderNodeTexEnvironment")
+            environment.name = "Environment Texture"
+            environment.label = "Environment Texture"
+            environment.location = (-500, 300)
+            environment.image = image
+            texcoord = nodes.new("ShaderNodeTexCoord")
+            texcoord.name = "Environment Coordinates"
+            texcoord.location = (-950, 300)
+            mapping = nodes.new("ShaderNodeMapping")
+            mapping.name = "Environment Rotation"
+            mapping.location = (-750, 300)
+            mapping.inputs["Rotation"].default_value = (
+                0.0,
+                0.0,
+                math.radians(float(world_spec.get("rotation", 0.0))),
+            )
+            links.new(texcoord.outputs["Generated"], mapping.inputs["Vector"])
+            links.new(mapping.outputs["Vector"], environment.inputs["Vector"])
+            links.new(environment.outputs["Color"], background.inputs["Color"])
+        else:
+            rgba = color_to_linear(world_spec.get("color", "#202633"))
+            background.inputs["Color"].default_value = rgba
     return world
 
 

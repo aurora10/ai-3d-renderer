@@ -108,7 +108,25 @@ MATERIAL_FIELDS = {
     "emission_color",
     "emission_strength",
     "alpha",
+    "textures",
+    "texture_scale",
+    "transmission",
+    "ior",
+    "normal_strength",
 }
+
+MATERIAL_TEXTURE_FIELDS = {
+    "base_color",
+    "normal",
+    "roughness",
+    "metallic",
+    "emission",
+    "alpha",
+}
+
+IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".exr", ".hdr", ".tif", ".tiff", ".webp", ".bmp")
+
+WORLD_FIELDS = {"color", "strength", "image", "rotation"}
 
 TRACK_FIELDS = {
     "property",
@@ -167,6 +185,7 @@ PRIMITIVE_PARAMS = {
 }
 
 IMPORTABLE_EXTENSIONS = (".obj", ".fbx", ".glb", ".gltf", ".stl", ".ply")
+IMPORTED_MODEL_PARAMS = {"path", "preserve_hierarchy", "animation", "loop"}
 
 DEFAULT_WORLD = {"color": "#202633", "strength": 0.35}
 DEFAULT_UNITS = {"system": "metric", "scale_length": 1.0}
@@ -186,6 +205,11 @@ DEFAULT_MATERIAL = {
     "emission_color": "#000000",
     "emission_strength": 0.0,
     "alpha": 1.0,
+    "textures": {},
+    "texture_scale": [1.0, 1.0],
+    "transmission": 0.0,
+    "ior": 1.45,
+    "normal_strength": 1.0,
 }
 
 DEFAULT_LIGHT_ENERGY = {

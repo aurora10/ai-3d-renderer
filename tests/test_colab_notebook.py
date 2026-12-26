@@ -107,3 +107,51 @@ def test_colab_related_cli_flags_parse():
     assert validated.cycles_device == "cuda"
     latest = parser.parse_args(["latest-scene"])
     assert latest.repo is None
+
+
+def test_colab_production_notebooks_are_fixed_and_compile(project_root: Path):
+    defaults = json.loads((project_root / "configs" / "defaults.json").read_text(encoding="utf-8"))
+    colab = defaults["colab"]
+    for mode in ("preview", "final"):
+        path = project_root / "notebooks" / f"colab_production_{mode}.ipynb"
+        notebook = json.loads(path.read_text(encoding="utf-8"))
+        assert notebook["nbformat"] == 4
+        code_cells = [cell for cell in notebook["cells"] if cell["cell_type"] == "code"]
+        assert code_cells
+        for index, cell in enumerate(code_cells):
+            compile("".join(cell["source"]), f"production-{mode}-cell-{index}", "exec")
+            assert cell.get("execution_count") is None
+            assert cell.get("outputs") == []
+
+        source = "\n".join("".join(cell["source"]) for cell in notebook["cells"])
+        settings_source = "".join(notebook["cells"][1]["source"])
+        for expected in (
+            "latest-production",
+            "render-production",
+            "validate-production",
+            "PRODUCTION_MODE",
+            "production_manifest.json",
+            "files.download",
+            "shutil.make_archive",
+            "probe_devices.py",
+            "--unshallow",
+            "nvidia-smi",
+        ):
+            assert expected in source, (path.name, expected)
+        assert f'PRODUCTION_MODE = "{mode}"' in settings_source
+        if mode == "preview":
+            assert "--reuse-shots" in source
+            assert "--overwrite" not in source
+        else:
+            assert "--overwrite" in source
+            assert "--reuse-shots" not in source
+        assert colab["repository_url"] in settings_source
+        assert colab["branch"] in settings_source
+        assert "# @param" not in source
+        assert "latest-scene" not in source
+        for removed in ("SCENE_JSON =", "OUTPUT_DIR =", "SCENE_PATH =", "RENDER_PROFILE ="):
+            assert removed not in source, (path.name, removed)
+        assert "git\", \"commit" not in source
+        assert "git\", \"push" not in source
+        assert not re.search(r"\b(?:ghp|gho|ghu|ghs|github_pat)_[A-Za-z0-9_]{20,}\b", source)
+        assert "GITHUB_TOKEN" not in source

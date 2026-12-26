@@ -1,5 +1,7 @@
 # Render on a Google Colab GPU
 
+This guide covers the single-scene notebook. For multi-shot videos, use the production notebooks described in [`productions.md`](productions.md).
+
 Use the local Mac to create and validate scenes. Push each new scene to GitHub, open one notebook in Google Colab, and let a rented NVIDIA GPU render the final frames. The notebook selects the newest scene changed under `examples/`; no scene path or render setting needs to be edited in Colab.
 
 The helper notebook is [`notebooks/colab_gpu_render.ipynb`](../notebooks/colab_gpu_render.ipynb). The guide here explains the full round trip.
@@ -141,7 +143,7 @@ Colab storage is temporary. Download the ZIP before the runtime is reset or disc
 
 ## Testing status
 
-- The local test suite (65 tests) passes on this Mac. It includes a real six-frame Cycles render that requests `auto`, confirms the recorded device, and completes on the CPU fallback, plus a Blender probe test for its preflight device-selection result.
+- The local test suite (89 tests) passes on this Mac. It includes the single-scene tests above plus production-manifest validation, two-shot rendering, preview shot reuse, video assembly, latest-production selection, production notebook checks, the reusable asset catalog, story-plan generation, image textures, environment images, rigged-character import and the preflight device probes.
 - The Linux setup was exercised in a Debian 13 container (not Colab itself): FFmpeg, the Blender 3.6.23 Linux download, its SHA-256 check, Blender startup, the device probe and selection test, validation, and a full six-frame render with CPU fallback. That run has no NVIDIA device.
 - All 13 notebook cells were executed end to end in that container against a local `file://` Git repository with a two-commit history. The latest commit added one test scene. The notebook selected that scene with no edited settings, installed Blender, rendered it, displayed the new preflight and actual GPU status messages, the summary and the ZIP with no error outputs. The CPU-only test correctly reported the CPU fallback both before and after rendering.
 - **Not yet tested:** an actual CUDA/OptiX render on a T4 or other NVIDIA GPU, and full notebook execution inside the real Colab interface (as opposed to the Debian container). Those require a GPU-enabled Colab runtime. The first real run should be checked against the manifest device fields above. The GitHub clone URL itself needs the pushed repository; the configured remote is `https://github.com/aurora10/ai-3d-renderer.git`.

@@ -200,7 +200,7 @@ If a render fails after it starts or exceeds the configured timeout, the pipelin
 
 ```text
 .venv/bin/python -m pytest -q
-65 passed in 49.91s
+89 passed in 88.22s
 ```
 
 The tests include:
@@ -209,14 +209,20 @@ The tests include:
 - Animation timing, keyframes, easing, object placement, multiple sequences, visibility, camera targeting, dolly and orthographic cameras.
 - Planner and profile selection, Cycles device planning, fallback ordering and output-directory safety.
 - Validation and profile-based planning for the 13-second monkey story, including its generated model files.
-- Scene selection from the newest scene-changing Git commit, including a fallback past documentation commits and rejection of ambiguous multi-scene commits.
+- Scene and production selection from the newest relevant Git commit, including fallback and ambiguity checks.
+- Production manifest validation, ordered per-shot rendering, video assembly and production output manifests.
+- Reusable asset catalog validation, filtering, path safety and CLI search.
+- Story-plan validation, catalog asset resolution, environment and lighting presets, action expansion and production generation.
+- Image-texture path safety, material validation, environment-image validation, texture nodes, refraction inputs and a real textured Cycles render.
 - The Blender device probe and its preflight Cycles device-selection result.
 - Blender discovery and version validation.
 - A real six-frame, 128 × 72 render with a custom mesh, an imported OBJ model, all passes, a moving camera target, dolly movement and a visibility change.
 - A real six-frame Cycles render with `cycles_device=auto`, checking the requested/actual device and CPU fallback metadata. On this Mac it selected CPU.
+- A real two-shot production render, checking per-shot outputs, the joined preview and the production manifest.
+- A real rigged-character render, then a Blender inspection of the saved scene for skeleton, clip selection, looping, root motion, visibility and character mask.
 - Sequence counts, dimensions, EXR channel types, manifest contents, H.264 encoding and a full video decode.
 - The 60-frame demo output tree when generated locally.
-- Notebook structure, code-cell compilation, automatic scene selection, fixed settings and absence of embedded credentials.
+- Notebook structure, code-cell compilation, automatic scene and production selection, fixed settings, production notebook checks and absence of embedded credentials.
 
 The integration tests start the real Blender and FFmpeg programs. They are not mocks or precomputed fixtures.
 
@@ -234,7 +240,7 @@ On this Mac, a direct test of `--cycles-device auto` completed and reported `act
 
 The Colab notebook (`notebooks/colab_gpu_render.ipynb`) clones the GitHub repository with full history, installs Blender 3.6.23 for Linux after checking its SHA-256, probes CUDA/OptiX, runs the existing validation and rendering commands, shows a summary, and offers a ZIP download. It automatically selects the scene changed by the newest scene-changing commit under `examples/` and uses a fixed `reference` profile. There are no per-render scene, output or profile fields. The notebook uses Cycles for RGB because Eevee needs a display/OpenGL context that headless Colab does not reliably provide. FFmpeg edge detection and H.264 encoding remain on the CPU. The repository must be public; no GitHub token is stored or requested.
 
-The notebook prints the GPU Blender can see, a preflight device-selection result and the actual device recorded after the render. The probe preflight is now covered by a Blender integration test. The notebook's other code cells are compile-checked, and the scene-selection logic has Git-repository tests. The Blender Linux install, checksum check, device probe and CPU fallback render were also run in a Debian 13 container (not Colab itself). All 13 notebook cells were executed there against a local two-commit Git repository; the latest commit added one scene, the notebook selected it without edited settings, installed Blender, rendered the test scene, printed both the preflight and actual CPU fallback status, and created the ZIP with no error outputs. It was not executed inside the real Colab UI, and no NVIDIA GPU was available to test a CUDA/OptiX render. Those are the remaining validation gaps.
+The single-scene notebook prints the GPU Blender can see, a preflight device-selection result and the actual device recorded after the render. The probe preflight is covered by a Blender integration test. The notebook's other code cells are compile-checked, and the scene-selection logic has Git-repository tests. The Blender Linux install, checksum check, device probe and CPU fallback render were also run in a Debian 13 container (not Colab itself). All 13 single-scene notebook cells were executed there against a local two-commit Git repository; the latest commit added one scene, the notebook selected it without edited settings, installed Blender, rendered the test scene, printed both the preflight and actual CPU fallback status, and created the ZIP with no error outputs. Two additional production notebooks were run end to end against a committed two-shot test production. The preview notebook produced its fixed 512 x 288, 12 fps preview; the final notebook produced its fixed 1280 x 720, 24 fps result; both assembled the shot videos and created their ZIPs. They were not executed inside the real Colab UI, and no NVIDIA GPU was available to test a CUDA/OptiX render. Those are the remaining validation gaps.
 
 ## Reproduce the measurements
 

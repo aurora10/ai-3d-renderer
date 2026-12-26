@@ -66,21 +66,26 @@ def _run(request_path: str) -> None:
     units = scene_settings.get("units", {"system": "metric", "scale_length": 1.0})
     blender_scene.unit_settings.system = "METRIC"
     blender_scene.unit_settings.scale_length = float(units.get("scale_length", 1.0))
+    # glTF and other importers convert animation time to frames using the
+    # scene's current frame rate. Set the target rate before importing.
+    blender_scene.render.fps = int(plan["fps"])
+    blender_scene.render.fps_base = 1.0
     try:
         blender_scene.unit_settings.length_unit = "METERS"
     except Exception:
         pass
 
     build_started = time.monotonic()
-    library = MaterialLibrary(scene_spec)
     base_dir = job.get("base_dir")
+    library = MaterialLibrary(scene_spec, base_dir=base_dir)
     built = geometry.build_objects(
         scene_spec,
         library,
         base_dir=base_dir,
         project_root=PROJECT_ROOT,
+        frame_end=int(plan["frame_end"]),
     )
-    lighting.build_world(scene_spec)
+    lighting.build_world(scene_spec, base_dir=base_dir)
     lighting.build_lights(scene_spec)
     camera_object, camera_data = camera_module.create_camera(scene_spec)
 
@@ -88,7 +93,13 @@ def _run(request_path: str) -> None:
     frame_end = int(plan["frame_end"])
     for object_spec in scene_spec.get("objects", []):
         baked_object = built[object_spec["id"]]
-        bake_object_animation(baked_object.root, object_spec, fps, frame_end)
+        bake_object_animation(
+            baked_object.root,
+            object_spec,
+            fps,
+            frame_end,
+            visibility_objects=baked_object.meshes,
+        )
     baked_camera_samples = camera_module.bake_camera(
         camera_object,
         camera_data,

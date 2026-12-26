@@ -1,0 +1,183 @@
+{
+  "version": "1.0",
+  "models": [
+    {
+      "id": "mclaren_720s_blue",
+      "name": "Blue McLaren 720S-style supercar",
+      "path": "assets/models/mclaren_720s_blue.glb",
+      "kind": "vehicle",
+      "tags": [
+        "car",
+        "vehicle",
+        "sports car",
+        "supercar",
+        "blue"
+      ],
+      "description": "Detailed blue sports-car model used by the reference car scenes.",
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "monkey_a_climb",
+      "name": "Monkey A climbing pose",
+      "path": "assets/models/story/monkey_a_climb.glb",
+      "kind": "character",
+      "tags": [
+        "monkey",
+        "character",
+        "animal",
+        "climb",
+        "pose"
+      ],
+      "description": "The first monkey in a climbing pose, used while it moves up the tree and leaps down.",
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "monkey_a_ground",
+      "name": "Monkey A ground pose",
+      "path": "assets/models/story/monkey_a_ground.glb",
+      "kind": "character",
+      "tags": [
+        "monkey",
+        "character",
+        "animal",
+        "ground",
+        "pose"
+      ],
+      "description": "The first monkey standing on the ground.",
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "monkey_a_ride",
+      "name": "Monkey A riding pose",
+      "path": "assets/models/story/monkey_a_ride.glb",
+      "kind": "character",
+      "tags": [
+        "monkey",
+        "character",
+        "animal",
+        "ride",
+        "passenger",
+        "pose"
+      ],
+      "description": "The first monkey seated as a motorcycle passenger.",
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "monkey_b_ride",
+      "name": "Monkey B riding pose",
+      "path": "assets/models/story/monkey_b_ride.glb",
+      "kind": "character",
+      "tags": [
+        "monkey",
+        "character",
+        "animal",
+        "ride",
+        "driver",
+        "pose"
+      ],
+      "description": "The darker second monkey riding the motorcycle.",
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "tree",
+      "name": "Low-poly tree",
+      "path": "assets/models/story/tree.glb",
+      "kind": "scenery",
+      "tags": [
+        "tree",
+        "plant",
+        "forest",
+        "outdoor",
+        "nature"
+      ],
+      "description": "A low-poly tree with a brown trunk and clustered green canopy.",
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "path": "assets/models/story/banana.glb",
+      "kind": "prop",
+      "tags": [
+        "banana",
+        "fruit",
+        "food",
+        "monkey"
+      ],
+      "description": "A single banana prop.",
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "storm_cloud",
+      "name": "Storm cloud",
+      "path": "assets/models/story/storm_cloud.glb",
+      "kind": "effect",
+      "tags": [
+        "cloud",
+        "storm",
+        "weather",
+        "sky",
+        "rain"
+      ],
+      "description": "A dark, layered low-poly storm cloud.",
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "motorcycle_body",
+      "name": "Motorcycle body",
+      "path": "assets/models/story/motorcycle_body.glb",
+      "kind": "vehicle",
+      "tags": [
+        "motorcycle",
+        "bike",
+        "vehicle",
+        "red"
+      ],
+      "description": "The red motorcycle body; the wheels are separate objects.",
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "motorcycle_wheel",
+      "name": "Motorcycle wheel",
+      "path": "assets/models/story/motorcycle_wheel.glb",
+      "kind": "prop",
+      "tags": [
+        "motorcycle",
+        "bike",
+        "wheel",
+        "vehicle part"
+      ],
+      "description": "A separate motorcycle wheel for independent rotation.",
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "rigged_robot",
+      "name": "Rigged Robot",
+      "path": "assets/models/rigged_robot.glb",
+      "kind": "character",
+      "tags": [
+        "character",
+        "robot",
+        "rigged",
+        "animated"
+      ],
+      "description": "A simple two-bone robot with Wave and Lean animation clips.",
+      "animated": true,
+      "rigged": true,
+      "animations": [
+        "Wave",
+        "Lean"
+      ]
+    }
+  ]
+}

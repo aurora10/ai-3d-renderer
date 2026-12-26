@@ -23,6 +23,7 @@ GENERATED_OUTPUTS = (
     ".work",
     "preview.mp4",
     "manifest.json",
+    "revision.json",
     "scene.blend",
     "scene.json",
     "metadata.json",

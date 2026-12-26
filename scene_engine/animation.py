@@ -302,26 +302,45 @@ def camera_pose(camera_spec: dict[str, Any], objects_by_id: dict[str, dict[str, 
 # ---------------------------------------------------------------------------
 
 
-def bake_object_animation(obj: Any, object_spec: dict[str, Any], fps: int, frame_end: int) -> None:
-    """Insert one transform/visibility key per frame on a Blender object."""
+def bake_object_animation(
+    obj: Any,
+    object_spec: dict[str, Any],
+    fps: int,
+    frame_end: int,
+    *,
+    visibility_objects: Iterable[Any] | None = None,
+) -> None:
+    """Insert one transform/visibility key per frame on a Blender object.
+
+    A preserved imported model is a hierarchy (an empty parent, an armature
+    and several meshes), so the logical object's scene visibility must be
+    keyed on every mesh. The root still carries the scene transform animation.
+    """
     obj.rotation_mode = "XYZ"
+    visibility_targets: list[Any] = []
+    for target in (obj, *(visibility_objects or [])):
+        if target not in visibility_targets:
+            visibility_targets.append(target)
     for frame in range(1, frame_end + 1):
         t = frame_time(frame, fps)
         pose = object_pose(object_spec, t)
         obj.location = pose["location"]
         obj.rotation_euler = [math.radians(angle) for angle in pose["rotation"]]
         obj.scale = pose["scale"]
-        obj.hide_render = not pose["visible"]
-        obj.hide_viewport = not pose["visible"]
+        for target in visibility_targets:
+            target.hide_render = not pose["visible"]
+            target.hide_viewport = not pose["visible"]
         obj.keyframe_insert(data_path="location", frame=frame)
         obj.keyframe_insert(data_path="rotation_euler", frame=frame)
         obj.keyframe_insert(data_path="scale", frame=frame)
-        obj.keyframe_insert(data_path="hide_render", frame=frame)
-        obj.keyframe_insert(data_path="hide_viewport", frame=frame)
+        for target in visibility_targets:
+            target.keyframe_insert(data_path="hide_render", frame=frame)
+            target.keyframe_insert(data_path="hide_viewport", frame=frame)
     # One key per frame makes the baked curves exact at rendered frames.
     _set_fcurve_interpolation(obj, None, "LINEAR")
-    _set_fcurve_interpolation(obj, "hide_render", "CONSTANT")
-    _set_fcurve_interpolation(obj, "hide_viewport", "CONSTANT")
+    for target in visibility_targets:
+        _set_fcurve_interpolation(target, "hide_render", "CONSTANT")
+        _set_fcurve_interpolation(target, "hide_viewport", "CONSTANT")
 
 
 def bake_camera_animation(

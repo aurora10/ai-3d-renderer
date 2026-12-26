@@ -1,5 +1,7 @@
 # Model credits
 
+The searchable index of available models is [`assets/catalog.json`](../catalog.json). Add an entry there when a reusable model is added. The catalog `animations` field lists the named clips inside a rigged or animated model.
+
 ## Locally generated story assets (`assets/models/story/`)
 
 These files are original to this project:
@@ -12,6 +14,17 @@ These files are original to this project:
 They were generated with Blender 3.6.23 by [`tools/build_story_assets.py`](../../tools/build_story_assets.py). The monkey heads use Blender's built-in Suzanne mesh; the bodies, limbs, tails, vehicles, banana, clouds and tree are procedural geometry with plain materials. No external model, texture or download was used for these files.
 
 [`tools/build_story_scene.py`](../../tools/build_story_scene.py) builds the story scene JSON. The scene is `examples/monkey_motorcycle_story.json`.
+
+## Rigged robot (`rigged_robot.glb`)
+
+A small original two-bone character with two clips:
+
+- `Wave` rotates the upper bone.
+- `Lean` rotates the root bone.
+
+It was generated with Blender 3.6.23 by [`tools/build_rigged_robot.py`](../../tools/build_rigged_robot.py). It is a small working example of the rig-preserving import path, not a detailed production character. Its mesh has no scene material of its own, so the renderer uses its default grey unless the scene supplies a material.
+
+The scene object's optional `params` can select a clip and loop it; the catalog entry also lists the clip names.
 
 ## McLaren 720S (`mclaren_720s_blue.glb`)
 

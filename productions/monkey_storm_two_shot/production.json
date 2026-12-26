@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Monkey and the storm - two-shot production",
+    "description": "A first production-layer test using only the existing monkey, tree, banana, storm and motorcycle assets. The existing monkey story is split at 6.5 seconds into two camera shots.",
+    "source_story": "examples/monkey_motorcycle_story.json"
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "Climb and storm",
+      "description": "Wide shot of the climb, banana eating and storm arrival.",
+      "scene": "shots/shot_01.json"
+    },
+    {
+      "id": "shot_02",
+      "title": "Leap and escape",
+      "description": "Closer side shot of the leap, motorcycle arrival and escape.",
+      "scene": "shots/shot_02.json"
+    }
+  ]
+}

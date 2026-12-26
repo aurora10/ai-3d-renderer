@@ -7,7 +7,7 @@ import os
 import shutil
 import subprocess
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 
 class MediaError(RuntimeError):
@@ -101,6 +101,56 @@ def encode_preview_mp4(
         str(output),
     ]
     _run(command, log_path, "FFmpeg MP4 encoding")
+    return output
+
+
+def concat_preview_videos(
+    video_paths: Sequence[str | Path],
+    output_path: str | Path,
+    *,
+    log_path: str | Path,
+) -> Path:
+    """Join per-shot MP4 previews in order without re-encoding.
+
+    The callers verify that every shot has the same codec, resolution and
+    frame rate before this function is used.
+    """
+    paths = [Path(path) for path in video_paths]
+    if not paths:
+        raise MediaError("At least one shot preview is required for assembly.")
+    for path in paths:
+        if not path.is_file():
+            raise MediaError(f"Shot preview is missing: {path}")
+
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    list_path = Path(log_path).with_name(f"{Path(log_path).stem}_inputs.txt")
+    lines = []
+    for path in paths:
+        escaped = str(path.resolve()).replace("'", "'\\''")
+        lines.append(f"file '{escaped}'")
+    list_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    ffmpeg = find_ffmpeg()
+    command = [
+        ffmpeg,
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        str(list_path),
+        "-c",
+        "copy",
+        "-movflags",
+        "+faststart",
+        str(output),
+    ]
+    _run(command, log_path, "FFmpeg production assembly")
     return output
 
 

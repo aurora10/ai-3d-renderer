@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from adapters.generic_video import MediaError
+from orchestrator.assets import AssetCatalogError, load_asset_catalog
 from orchestrator.benchmark import DEFAULT_BENCHMARK_SCENE, run_benchmark
 from orchestrator.blender_runner import BlenderError, blender_version, discover_blender
 from orchestrator.config import PROJECT_ROOT, load_defaults, load_profiles
@@ -24,7 +25,16 @@ from orchestrator.pipeline import (
     render_scene,
     validate_scene,
 )
+from orchestrator.production_selection import ProductionSelectionError, select_latest_production
+from orchestrator.production import (
+    ProductionError,
+    preflight_production,
+    print_production_summary,
+    render_production,
+    validate_production_file,
+)
 from orchestrator.scene_selection import SceneSelectionError, select_latest_scene
+from orchestrator.story_plan import StoryPlanError, build_story_plan
 from orchestrator.validator import SceneValidationError
 from orchestrator.verify import VerificationError
 from scene_engine.planner import PlanningError, build_render_plan
@@ -156,10 +166,76 @@ def command_render(args: argparse.Namespace) -> int:
     return 0
 
 
+def command_build_story_plan(args: argparse.Namespace) -> int:
+    result = build_story_plan(args.plan, output_dir=args.output_dir)
+    production = validate_production_file(result.production_path)
+    preview_plans = preflight_production(production, "preview")
+    final_plans = preflight_production(production, "final")
+    print(f"Production: {result.production_path}")
+    print_production_summary(production, preview_plans, "preview")
+    print(f"Final: {sum(int(item.plan['frame_count']) for item in final_plans)} frames at "
+          f"{final_plans[0].plan['resolution']['width']}x{final_plans[0].plan['resolution']['height']} "
+          f"and {final_plans[0].plan['fps']} fps in the reference mode.")
+    return 0
+
+
+def command_validate_production(args: argparse.Namespace) -> int:
+    production = validate_production_file(args.production)
+    plans = preflight_production(production, args.mode)
+    print_production_summary(production, plans, args.mode)
+    print("Validation: OK")
+    return 0
+
+
+def command_latest_production(args: argparse.Namespace) -> int:
+    repo = _project_path(args.repo, PROJECT_ROOT)
+    try:
+        selection = select_latest_production(repo)
+    except ProductionSelectionError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    print(json.dumps(selection, indent=2))
+    return 0
+
+
+def command_render_production(args: argparse.Namespace) -> int:
+    render_production(
+        args.production,
+        mode=args.mode,
+        output_dir=args.output,
+        overwrite=bool(args.overwrite),
+        reuse_shots=bool(args.reuse_shots),
+    )
+    return 0
+
+
 def command_demo(args: argparse.Namespace) -> int:
     args.scene = str(PROJECT_ROOT / "examples" / "demo.json")
     args.output = args.output or str(PROJECT_ROOT / "output" / "demo")
     return command_render(args)
+
+
+def command_assets(args: argparse.Namespace) -> int:
+    catalog = load_asset_catalog()
+    entries = catalog.search(args.query, kind=args.kind, tag=args.tag)
+    if args.json:
+        print(
+            json.dumps(
+                {"count": len(entries), "models": [entry.to_dict() for entry in entries]},
+                indent=2,
+            )
+        )
+        return 0
+    if not entries:
+        print("No matching assets.")
+        return 0
+    for entry in entries:
+        print(f"{entry.id}\t{entry.kind}\t{entry.relative_path}")
+        if entry.description:
+            print(f"  {entry.description}")
+        if entry.tags:
+            print("  tags: " + ", ".join(entry.tags))
+    return 0
 
 
 def command_inspect(args: argparse.Namespace) -> int:
@@ -259,12 +335,79 @@ def build_parser() -> argparse.ArgumentParser:
     demo.add_argument("--overwrite", action="store_true", help="Replace previous demo outputs")
     demo.set_defaults(func=command_demo)
 
+    build_story_plan_parser = sub.add_parser(
+        "build-story-plan",
+        help="Expand a structured story plan into production and shot scene files",
+    )
+    build_story_plan_parser.add_argument("plan", help="Story plan JSON file")
+    build_story_plan_parser.add_argument(
+        "--output-dir",
+        default=None,
+        help="Production directory (default: the story plan's directory)",
+    )
+    build_story_plan_parser.set_defaults(func=command_build_story_plan)
+
+    validate_production_parser = sub.add_parser(
+        "validate-production",
+        help="Validate a production manifest and all of its shot scenes without rendering",
+    )
+    validate_production_parser.add_argument("production", help="Production JSON file")
+    validate_production_parser.add_argument(
+        "--mode",
+        default="preview",
+        choices=["preview", "final"],
+        help="Show the fixed profile used by this production mode",
+    )
+    validate_production_parser.set_defaults(func=command_validate_production)
+
+    render_production_parser = sub.add_parser(
+        "render-production",
+        help="Render every shot of a production in order and join the previews",
+    )
+    render_production_parser.add_argument("production", help="Production JSON file")
+    render_production_parser.add_argument(
+        "--mode",
+        default="preview",
+        choices=["preview", "final"],
+        help="preview uses the fixed draft profile; final uses the fixed reference profile",
+    )
+    render_production_parser.add_argument(
+        "--output",
+        default=None,
+        help="Production output directory (default: output/productions/<slug>/<mode>)",
+    )
+    render_production_parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Replace every previous shot and production output in this mode directory",
+    )
+    render_production_parser.add_argument(
+        "--reuse-shots",
+        action="store_true",
+        help="Keep finished shots whose scene, assets, plan and renderer are unchanged",
+    )
+    render_production_parser.set_defaults(func=command_render_production)
+
     latest_scene = sub.add_parser(
         "latest-scene",
         help="Print the scene changed by the newest scene-changing commit (for the Colab workflow)",
     )
     latest_scene.add_argument("--repo", default=None, help="Git repository (default: project root)")
     latest_scene.set_defaults(func=command_latest_scene)
+
+    latest_production = sub.add_parser(
+        "latest-production",
+        help="Print the production changed by the newest production-changing commit",
+    )
+    latest_production.add_argument("--repo", default=None, help="Git repository (default: project root)")
+    latest_production.set_defaults(func=command_latest_production)
+
+    assets = sub.add_parser("assets", help="List or search the reusable asset catalog")
+    assets.add_argument("query", nargs="?", default=None, help="Words that must all match the catalog entry")
+    assets.add_argument("--kind", default=None, help="Filter by asset kind, such as character or vehicle")
+    assets.add_argument("--tag", default=None, help="Filter by an exact tag")
+    assets.add_argument("--json", action="store_true", help="Print machine-readable JSON")
+    assets.set_defaults(func=command_assets)
 
     inspect = sub.add_parser("inspect", help="Print hardware and software details relevant to rendering")
     inspect.set_defaults(func=command_inspect)
@@ -285,7 +428,7 @@ def main(argv: list[str] | None = None) -> int:
     except SceneValidationError as exc:
         print(str(exc), file=sys.stderr)
         return 1
-    except (PipelineError, BlenderError, PlanningError, VerificationError, MediaError, OutputDirectoryError, SceneSelectionError, FileExistsError, PermissionError, OSError) as exc:
+    except (AssetCatalogError, StoryPlanError, ProductionError, ProductionSelectionError, PipelineError, BlenderError, PlanningError, VerificationError, MediaError, OutputDirectoryError, SceneSelectionError, FileExistsError, PermissionError, OSError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     except KeyboardInterrupt:

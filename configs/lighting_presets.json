@@ -1,0 +1,121 @@
+{
+  "version": "1.0",
+  "presets": {
+    "day": {
+      "world": {"color": "#6B8FB8", "strength": 0.55},
+      "lights": [
+        {
+          "id": "sun",
+          "type": "sun",
+          "rotation": [50.0, 0.0, 30.0],
+          "color": "#FFF1D8",
+          "energy": 3.0
+        },
+        {
+          "id": "fill",
+          "type": "area",
+          "position": [-3.0, -6.0, 6.0],
+          "rotation": [60.0, 0.0, -30.0],
+          "color": "#C3D9FF",
+          "energy": 150.0,
+          "size": 6.0
+        }
+      ]
+    },
+    "sunset": {
+      "world": {"color": "#6A3D2B", "strength": 0.55},
+      "lights": [
+        {
+          "id": "sun",
+          "type": "sun",
+          "rotation": [72.0, 0.0, 25.0],
+          "color": "#FFB070",
+          "energy": 2.8
+        },
+        {
+          "id": "fill",
+          "type": "area",
+          "position": [4.0, -6.0, 5.0],
+          "rotation": [60.0, 0.0, 25.0],
+          "color": "#9AAFE0",
+          "energy": 170.0,
+          "size": 6.0
+        }
+      ]
+    },
+    "storm": {
+      "world": {"color": "#303A48", "strength": 0.65},
+      "lights": [
+        {
+          "id": "sun",
+          "type": "sun",
+          "rotation": [38.0, 0.0, 15.0],
+          "color": "#AFC3E0",
+          "energy": 1.2
+        },
+        {
+          "id": "fill",
+          "type": "area",
+          "position": [3.0, -6.0, 7.0],
+          "rotation": [55.0, 0.0, 25.0],
+          "color": "#7F98BC",
+          "energy": 130.0,
+          "size": 7.0
+        }
+      ]
+    },
+    "night": {
+      "world": {"color": "#0B1220", "strength": 0.35},
+      "lights": [
+        {
+          "id": "moon",
+          "type": "sun",
+          "rotation": [35.0, 0.0, -35.0],
+          "color": "#AFC7FF",
+          "energy": 0.7
+        },
+        {
+          "id": "fill",
+          "type": "area",
+          "position": [-3.0, -5.0, 4.0],
+          "rotation": [65.0, 0.0, -25.0],
+          "color": "#FFD08A",
+          "energy": 90.0,
+          "size": 5.0
+        }
+      ]
+    },
+    "studio": {
+      "world": {"color": "#202020", "strength": 0.3},
+      "lights": [
+        {
+          "id": "key",
+          "type": "area",
+          "position": [-4.0, -5.0, 5.0],
+          "rotation": [55.0, 0.0, -30.0],
+          "color": "#FFFFFF",
+          "energy": 400.0,
+          "size": 4.0
+        },
+        {
+          "id": "fill",
+          "type": "area",
+          "position": [4.0, -4.0, 4.0],
+          "rotation": [60.0, 0.0, 30.0],
+          "color": "#DBE8FF",
+          "energy": 150.0,
+          "size": 5.0
+        },
+        {
+          "id": "rim",
+          "type": "area",
+          "position": [0.0, 4.0, 5.0],
+          "rotation": [110.0, 0.0, 0.0],
+          "color": "#FFF4E0",
+          "energy": 220.0,
+          "size": 3.0
+        }
+      ]
+    }
+  }
+}

@@ -23,11 +23,14 @@ from scene_engine.schema import (
     DEFAULT_UNITS,
     DEFAULT_WORLD,
     EASINGS,
+    IMAGE_EXTENSIONS,
     IMPORTABLE_EXTENSIONS,
+    IMPORTED_MODEL_PARAMS,
     KEYFRAME_FIELDS,
     LIGHT_FIELDS,
     LIGHT_TYPES,
     MATERIAL_FIELDS,
+    MATERIAL_TEXTURE_FIELDS,
     OBJECT_ANIMATION_PROPERTIES,
     OBJECT_FIELDS,
     OBJECT_TYPE_ALIASES,
@@ -36,6 +39,7 @@ from scene_engine.schema import (
     PRIMITIVE_PARAMS,
     SCENE_FIELDS,
     TOP_LEVEL_FIELDS,
+    WORLD_FIELDS,
     TRACK_FIELDS,
     SceneDocument,
 )
@@ -118,10 +122,43 @@ def _color(value: Any, path: str, errors: list[str]) -> bool:
     return False
 
 
+def _image_path(
+    value: Any,
+    path: str,
+    errors: list[str],
+    *,
+    base_dir: Path | None,
+    project_root: Path,
+) -> bool:
+    if not isinstance(value, str) or not value.strip():
+        errors.append(f"{path}: expected a relative image path")
+        return False
+    represented = Path(value)
+    if represented.is_absolute() or ".." in represented.parts:
+        errors.append(f"{path}: absolute paths and '..' are not allowed: {value}")
+        return False
+    if represented.suffix.lower() not in IMAGE_EXTENSIONS:
+        errors.append(
+            f"{path}: expected one of {', '.join(IMAGE_EXTENSIONS)}; got {represented.suffix or 'no extension'}"
+        )
+        return False
+    candidates = []
+    if base_dir is not None:
+        candidates.append(base_dir / represented)
+    candidates.append(project_root / represented)
+    if not any(candidate.is_file() for candidate in candidates):
+        errors.append(f"{path}: image not found relative to the scene or project root: {value}")
+        return False
+    return True
+
+
 def _validate_material(
     value: Any,
     path: str,
     errors: list[str],
+    *,
+    base_dir: Path | None,
+    project_root: Path,
 ) -> dict[str, Any] | None:
     if not isinstance(value, dict):
         errors.append(f"{path}: expected an object")
@@ -133,11 +170,38 @@ def _validate_material(
         return None
     if _color(material.get("emission_color"), f"{path}.emission_color", errors) is False:
         return None
-    for key in ("roughness", "metallic", "alpha"):
+    for key in ("roughness", "metallic", "alpha", "transmission"):
         if not _is_number(material.get(key)) or not 0.0 <= float(material[key]) <= 1.0:
             errors.append(f"{path}.{key}: expected a number between 0 and 1")
     if not _is_number(material.get("emission_strength")) or material["emission_strength"] < 0:
         errors.append(f"{path}.emission_strength: expected a non-negative number")
+    if not _is_number(material.get("ior")) or material["ior"] <= 0:
+        errors.append(f"{path}.ior: expected a positive number")
+    if not _is_number(material.get("normal_strength")) or material["normal_strength"] < 0:
+        errors.append(f"{path}.normal_strength: expected a non-negative number")
+    textures = material.get("textures", {})
+    if not isinstance(textures, dict):
+        errors.append(f"{path}.textures: expected an object")
+    else:
+        unknown_textures = sorted(set(textures) - MATERIAL_TEXTURE_FIELDS)
+        if unknown_textures:
+            errors.append(f"{path}.textures: unknown channel(s): {', '.join(unknown_textures)}")
+        for channel, image_path in textures.items():
+            if channel in MATERIAL_TEXTURE_FIELDS:
+                _image_path(
+                    image_path,
+                    f"{path}.textures.{channel}",
+                    errors,
+                    base_dir=base_dir,
+                    project_root=project_root,
+                )
+    scale = material.get("texture_scale", [1.0, 1.0])
+    if (
+        not isinstance(scale, list)
+        or len(scale) != 2
+        or not all(_is_number(item) and float(item) > 0 for item in scale)
+    ):
+        errors.append(f"{path}.texture_scale: expected two positive numbers")
     return material
 
 
@@ -361,7 +425,16 @@ def _validate_object_params(
         return {"vertices": vertices, "faces": faces} if vertices is not None and faces is not None else None
 
     if object_type == "imported_model":
-        _check_keys(raw, {"path"}, path, errors)
+        _check_keys(raw, IMPORTED_MODEL_PARAMS, path, errors)
+        preserve = raw.get("preserve_hierarchy")
+        if preserve is not None and not isinstance(preserve, bool):
+            errors.append(f"{path}.preserve_hierarchy: expected true or false")
+        animation = raw.get("animation")
+        if animation is not None and not isinstance(animation, str):
+            errors.append(f"{path}.animation: expected an animation clip name or null")
+        loop = raw.get("loop")
+        if loop is not None and not isinstance(loop, bool):
+            errors.append(f"{path}.loop: expected true or false")
         model_path = raw.get("path")
         if not isinstance(model_path, str) or not model_path.strip():
             errors.append(f"{path}.path: expected a relative model path")
@@ -380,7 +453,14 @@ def _validate_object_params(
             if not any(candidate.exists() for candidate in candidates):
                 errors.append(f"{path}.path: model not found relative to the scene or project root: {model_path}")
                 return None
-        return {"path": model_path}
+        normalized = {"path": model_path}
+        if preserve is not None:
+            normalized["preserve_hierarchy"] = preserve
+        if "animation" in raw:
+            normalized["animation"] = animation
+        if loop is not None:
+            normalized["loop"] = loop
+        return normalized
 
     errors.append(f"{path}: unsupported object type")
     return None
@@ -486,7 +566,13 @@ def _validate_objects(
                 else:
                     normalized_object["material"] = material_ref
             elif isinstance(material_ref, dict):
-                normalized_material = _validate_material(material_ref, f"{path}.material", errors)
+                normalized_material = _validate_material(
+                    material_ref,
+                    f"{path}.material",
+                    errors,
+                    base_dir=base_dir,
+                    project_root=project_root,
+                )
                 if normalized_material is not None:
                     # Keep inline material definitions inline.  The Blender
                     # builder gives each inline material a deterministic name.
@@ -743,11 +829,21 @@ def validate_scene(
         errors.append("scene.world: expected an object")
         world = copy.deepcopy(DEFAULT_WORLD)
     else:
-        _check_keys(world, {"color", "strength"}, "scene.world", errors)
+        _check_keys(world, WORLD_FIELDS, "scene.world", errors)
         world = copy.deepcopy(DEFAULT_WORLD) | world
         _color(world.get("color"), "scene.world.color", errors)
         if not _is_number(world.get("strength")) or world["strength"] < 0:
             errors.append("scene.world.strength: expected a non-negative number")
+        if "image" in world and world.get("image") is not None:
+            _image_path(
+                world.get("image"),
+                "scene.world.image",
+                errors,
+                base_dir=base_dir_path,
+                project_root=project_root_path,
+            )
+        if "rotation" in world and not _is_number(world.get("rotation")):
+            errors.append("scene.world.rotation: expected a number of degrees")
     scene_spec["world"] = world
 
     units = scene_spec.get("units", copy.deepcopy(DEFAULT_UNITS))
@@ -775,7 +871,13 @@ def validate_scene(
         if not isinstance(name, str) or not name:
             errors.append("materials: material names must be non-empty strings")
             continue
-        material = _validate_material(raw_material, f"materials.{name}", errors)
+        material = _validate_material(
+            raw_material,
+            f"materials.{name}",
+            errors,
+            base_dir=base_dir_path,
+            project_root=project_root_path,
+        )
         if material is not None:
             materials[name] = material
     normalized["materials"] = materials
