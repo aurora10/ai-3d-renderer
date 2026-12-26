@@ -178,6 +178,69 @@
         "Wave",
         "Lean"
       ]
+    },
+    {
+      "id": "porsche_911_gt3",
+      "name": "Red Porsche 911 GT3 (animated)",
+      "path": "assets/models/porsche_911_gt3.glb",
+      "kind": "vehicle",
+      "tags": [
+        "car",
+        "vehicle",
+        "sports car",
+        "porsche",
+        "911",
+        "gt3",
+        "red",
+        "detailed"
+      ],
+      "description": "Detailed red Porsche 911 GT3 with interior, separate wheels, brakes and headlights. Four wheel pivots, front steering, body suspension and five shot clips.",
+      "animated": true,
+      "rigged": false,
+      "animations": [
+        "Shot01",
+        "Shot02",
+        "Shot03",
+        "Shot04",
+        "Shot05"
+      ]
+    },
+    {
+      "id": "porsche_mountain_world",
+      "name": "Mountain road, tunnel and forest environment",
+      "path": "assets/models/porsche_mountain_world.glb",
+      "kind": "environment",
+      "tags": [
+        "mountain",
+        "road",
+        "tunnel",
+        "rain",
+        "forest",
+        "cliff",
+        "valley",
+        "barrier",
+        "puddles",
+        "environment"
+      ],
+      "description": "A generated mountain-road environment with wet asphalt, lane markings, puddles, guardrails, rock cliffs, distant mountains, pine trees and a concrete tunnel with portal walls and ceiling light fixtures.",
+      "animated": false,
+      "rigged": false
+    },
+    {
+      "id": "porsche_rain_field",
+      "name": "Reusable rain volume",
+      "path": "assets/models/porsche_rain_field.glb",
+      "kind": "effect",
+      "tags": [
+        "rain",
+        "weather",
+        "storm",
+        "drop",
+        "effect"
+      ],
+      "description": "A box-shaped volume of modelled rain streaks that can be dropped through a scene with an animated location track.",
+      "animated": false,
+      "rigged": false
     }
   ]
 }

@@ -1,0 +1,346 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Entering the train",
+    "description": "Wide rear view of the traveller stepping into the glowing train as the camera pulls back and the doors slide closed.",
+    "scene_id": "scene_06"
+  },
+  "scene": {
+    "name": "scene_06",
+    "description": "Wide rear view of the traveller stepping into the glowing train as the camera pulls back and the doors slide closed.",
+    "duration": 4.0,
+    "world": {
+      "image": "assets/textures/the_last_train/sky_night.png",
+      "color": "#172033",
+      "strength": 0.4,
+      "rotation": 0.0
+    }
+  },
+  "passes": {
+    "rgb": true,
+    "depth": false,
+    "normals": false,
+    "masks": false,
+    "edges": false
+  },
+  "materials": {},
+  "objects": [
+    {
+      "id": "station",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/desert_station.glb"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "station_lights",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/station_lights.glb"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "train",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/futuristic_train.glb",
+        "preserve_hierarchy": true,
+        "animation": "Closing"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "traveller",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/traveller.glb",
+        "preserve_hierarchy": true,
+        "animation": "Walk"
+      },
+      "position": [
+        2.3,
+        -0.2,
+        0.9
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        80.5
+      ],
+      "animation": [
+        {
+          "property": "location",
+          "from": [
+            2.3,
+            -0.2,
+            0.9
+          ],
+          "to": [
+            1.1,
+            0.02,
+            0.9
+          ],
+          "start": 0.0,
+          "end": 4.0,
+          "easing": "linear"
+        },
+        {
+          "property": "rotation",
+          "easing": "linear",
+          "keyframes": [
+            {
+              "time": 0.0,
+              "value": [
+                0.0,
+                0.0,
+                80.5
+              ]
+            },
+            {
+              "time": 4.0,
+              "value": [
+                0.0,
+                0.0,
+                80.5
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "type": "perspective",
+    "position": [
+      6.0,
+      -2.8,
+      1.75
+    ],
+    "focal_length": 38.0,
+    "clip_start": 0.1,
+    "clip_end": 1500.0,
+    "target": {
+      "type": "point",
+      "position": [
+        1.52,
+        0.0,
+        1.65
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "animation": [
+      {
+        "property": "location",
+        "from": [
+          6.0,
+          -2.8,
+          1.75
+        ],
+        "to": [
+          8.2,
+          -3.6,
+          2.05
+        ],
+        "start": 0.0,
+        "end": 4.0,
+        "easing": "ease_in_out"
+      }
+    ]
+  },
+  "lights": [
+    {
+      "id": "sun",
+      "type": "sun",
+      "position": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "rotation": [
+        -85.0,
+        0.0,
+        0.0
+      ],
+      "color": "#8199bf",
+      "energy": 0.22,
+      "shadow": true
+    },
+    {
+      "id": "night_cool_fill",
+      "type": "area",
+      "position": [
+        18.0,
+        -12.0,
+        12.0
+      ],
+      "rotation": [
+        50.0,
+        0.0,
+        0.0
+      ],
+      "color": "#3b4f73",
+      "energy": 300.0,
+      "size": 18.0,
+      "shadow": false
+    },
+    {
+      "id": "door_spill",
+      "type": "point",
+      "position": [
+        1.82,
+        0.0,
+        2.05
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffb46a",
+      "energy": 560.0,
+      "radius": 0.5,
+      "shadow": false
+    },
+    {
+      "id": "platform_light_-36",
+      "type": "area",
+      "position": [
+        8.0,
+        -36.0,
+        12.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffc38a",
+      "energy": 180.0,
+      "size": 10.0,
+      "shadow": false
+    },
+    {
+      "id": "platform_light_-18",
+      "type": "area",
+      "position": [
+        8.0,
+        -18.0,
+        12.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffc38a",
+      "energy": 180.0,
+      "size": 10.0,
+      "shadow": false
+    },
+    {
+      "id": "platform_light_0",
+      "type": "area",
+      "position": [
+        8.0,
+        0.0,
+        12.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffc38a",
+      "energy": 180.0,
+      "size": 10.0,
+      "shadow": false
+    },
+    {
+      "id": "platform_light_18",
+      "type": "area",
+      "position": [
+        8.0,
+        18.0,
+        12.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffc38a",
+      "energy": 180.0,
+      "size": 10.0,
+      "shadow": false
+    },
+    {
+      "id": "platform_light_36",
+      "type": "area",
+      "position": [
+        8.0,
+        36.0,
+        12.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffc38a",
+      "energy": 180.0,
+      "size": 10.0,
+      "shadow": false
+    },
+    {
+      "id": "platform_edge_fill",
+      "type": "area",
+      "position": [
+        2.4,
+        0.0,
+        1.2
+      ],
+      "rotation": [
+        0.0,
+        70.0,
+        0.0
+      ],
+      "color": "#ffd0a0",
+      "energy": 130.0,
+      "size": 18.0,
+      "shadow": false
+    }
+  ]
+}

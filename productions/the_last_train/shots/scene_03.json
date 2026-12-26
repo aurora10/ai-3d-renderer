@@ -1,0 +1,179 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "The train arrives",
+    "description": "Low frontal view down the tracks as a gigantic illuminated futuristic train appears through dusty darkness, its headlights growing larger.",
+    "scene_id": "scene_03"
+  },
+  "scene": {
+    "name": "scene_03",
+    "description": "Low frontal view down the tracks as a gigantic illuminated futuristic train appears through dusty darkness, its headlights growing larger.",
+    "duration": 4.0,
+    "world": {
+      "image": "assets/textures/the_last_train/sky_dusk.png",
+      "color": "#172033",
+      "strength": 0.48,
+      "rotation": 0.0
+    }
+  },
+  "passes": {
+    "rgb": true,
+    "depth": false,
+    "normals": false,
+    "masks": false,
+    "edges": false
+  },
+  "materials": {},
+  "objects": [
+    {
+      "id": "station",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/desert_station.glb"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "train",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/futuristic_train.glb",
+        "preserve_hierarchy": true,
+        "animation": "Closed"
+      },
+      "position": [
+        0.0,
+        70.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "animation": [
+        {
+          "property": "location",
+          "from": [
+            0.0,
+            70.0,
+            0.0
+          ],
+          "to": [
+            0.0,
+            50.0,
+            0.0
+          ],
+          "start": 0.0,
+          "end": 4.0,
+          "easing": "linear"
+        }
+      ]
+    },
+    {
+      "id": "dust",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/dust_motes.glb"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "camera": {
+    "type": "perspective",
+    "position": [
+      0.0,
+      -58.0,
+      0.65
+    ],
+    "focal_length": 33.0,
+    "clip_start": 0.1,
+    "clip_end": 1500.0,
+    "target": {
+      "type": "point",
+      "position": [
+        0.0,
+        18.0,
+        2.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "lights": [
+    {
+      "id": "sun",
+      "type": "sun",
+      "position": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "rotation": [
+        -78.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ff9658",
+      "energy": 1.15,
+      "shadow": true
+    },
+    {
+      "id": "dusk_fill",
+      "type": "area",
+      "position": [
+        12.0,
+        -15.0,
+        12.0
+      ],
+      "rotation": [
+        55.0,
+        0.0,
+        0.0
+      ],
+      "color": "#40557c",
+      "energy": 220.0,
+      "size": 18.0,
+      "shadow": false
+    },
+    {
+      "id": "train_headlight_spill",
+      "type": "point",
+      "position": [
+        0.0,
+        2.0,
+        2.2
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffe2b0",
+      "energy": 1000.0,
+      "radius": 0.7,
+      "shadow": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "THE LAST TRAIN \u2014 REFERENCE VIDEO PRODUCTION",
+    "description": "Six independent 4-second reference scenes for a lone traveller, an abandoned desert station and an illuminated futuristic train.",
+    "style": "low-poly cinematic science-fiction previsualisation"
+  },
+  "shots": [
+    {
+      "id": "scene_01",
+      "title": "Abandoned station in the desert",
+      "description": "Wide aerial establishing view of a vast abandoned futuristic railway station at golden sunset. A tiny lone traveller stands on the platform.",
+      "scene": "shots/scene_01.json"
+    },
+    {
+      "id": "scene_02",
+      "title": "The traveller",
+      "description": "Camera slowly pushes toward the lone traveller from behind. The long dark coat moves in the wind and the traveller looks toward the horizon.",
+      "scene": "shots/scene_02.json"
+    },
+    {
+      "id": "scene_03",
+      "title": "The train arrives",
+      "description": "Low frontal view down the tracks as a gigantic illuminated futuristic train appears through dusty darkness, its headlights growing larger.",
+      "scene": "shots/scene_03.json"
+    },
+    {
+      "id": "scene_04",
+      "title": "Passing train",
+      "description": "Side-tracking shot of the huge train slowing along the platform. Illuminated windows and platform lights reflect while the traveller appears briefly in the foreground.",
+      "scene": "shots/scene_04.json"
+    },
+    {
+      "id": "scene_05",
+      "title": "The doors open",
+      "description": "Platform-level view of the train doors opening. Warm interior light spills onto the dark platform as the traveller approaches the entrance.",
+      "scene": "shots/scene_05.json"
+    },
+    {
+      "id": "scene_06",
+      "title": "Entering the train",
+      "description": "Wide rear view of the traveller stepping into the glowing train as the camera pulls back and the doors slide closed.",
+      "scene": "shots/scene_06.json"
+    }
+  ]
+}

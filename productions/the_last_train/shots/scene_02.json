@@ -1,0 +1,140 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "The traveller",
+    "description": "Camera slowly pushes toward the lone traveller from behind. The long dark coat moves in the wind and the traveller looks toward the horizon.",
+    "scene_id": "scene_02"
+  },
+  "scene": {
+    "name": "scene_02",
+    "description": "Camera slowly pushes toward the lone traveller from behind. The long dark coat moves in the wind and the traveller looks toward the horizon.",
+    "duration": 4.0,
+    "world": {
+      "image": "assets/textures/the_last_train/sky_sunset.png",
+      "color": "#3c3446",
+      "strength": 0.55,
+      "rotation": 0.0
+    }
+  },
+  "passes": {
+    "rgb": true,
+    "depth": false,
+    "normals": false,
+    "masks": false,
+    "edges": false
+  },
+  "materials": {},
+  "objects": [
+    {
+      "id": "station",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/desert_station.glb"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "traveller",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/traveller.glb",
+        "preserve_hierarchy": true,
+        "animation": "Wind"
+      },
+      "position": [
+        5.0,
+        -4.0,
+        0.9
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "camera": {
+    "type": "perspective",
+    "position": [
+      5.2,
+      -8.8,
+      1.75
+    ],
+    "focal_length": 52.0,
+    "clip_start": 0.1,
+    "clip_end": 1500.0,
+    "target": {
+      "type": "object",
+      "object": "traveller",
+      "offset": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "animation": [
+      {
+        "property": "location",
+        "from": [
+          5.2,
+          -8.8,
+          1.75
+        ],
+        "to": [
+          5.1,
+          -7.0,
+          1.65
+        ],
+        "start": 0.0,
+        "end": 4.0,
+        "easing": "ease_in_out"
+      }
+    ]
+  },
+  "lights": [
+    {
+      "id": "sun",
+      "type": "sun",
+      "position": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "rotation": [
+        -73.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffbd78",
+      "energy": 4.4,
+      "shadow": true
+    },
+    {
+      "id": "silhouette_fill",
+      "type": "area",
+      "position": [
+        8.0,
+        -7.0,
+        3.0
+      ],
+      "rotation": [
+        65.0,
+        0.0,
+        0.0
+      ],
+      "color": "#8aa2c6",
+      "energy": 260.0,
+      "size": 6.0,
+      "shadow": false
+    }
+  ]
+}

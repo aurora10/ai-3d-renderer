@@ -33,14 +33,14 @@ def _entry(asset_id: str, name: str = "Model", path: str | None = None, **extra)
 def test_project_catalog_lists_existing_models_and_searches(project_root: Path):
     catalog = load_asset_catalog(project_root=project_root)
     assert catalog.version == "1.0"
-    assert len(catalog.models) == 11
-    assert len({entry.id for entry in catalog.models}) == 11
+    assert len(catalog.models) == 14
+    assert len({entry.id for entry in catalog.models}) == 14
     for entry in catalog.models:
         assert entry.path.is_file()
         assert entry.relative_path.startswith("assets/models/")
 
     cars = catalog.search("car")
-    assert [entry.id for entry in cars] == ["mclaren_720s_blue"]
+    assert [entry.id for entry in cars] == ["mclaren_720s_blue", "porsche_911_gt3"]
     monkeys = catalog.search(kind="character")
     assert [entry.id for entry in monkeys] == [
         "monkey_a_climb",
@@ -50,7 +50,15 @@ def test_project_catalog_lists_existing_models_and_searches(project_root: Path):
         "rigged_robot",
     ]
     storm = catalog.search(tag="storm")
-    assert [entry.id for entry in storm] == ["storm_cloud"]
+    assert [entry.id for entry in storm] == ["storm_cloud", "porsche_rain_field"]
+    world = catalog.by_id("porsche_mountain_world")
+    assert world.kind == "environment"
+    assert world.path.is_file()
+    rain = catalog.by_id("porsche_rain_field")
+    assert rain.kind == "effect"
+    porsche = catalog.by_id("porsche_911_gt3")
+    assert porsche.animated is True
+    assert porsche.animations == ("Shot01", "Shot02", "Shot03", "Shot04", "Shot05")
     robot = catalog.by_id("rigged_robot")
     assert robot.animated is True
     assert robot.rigged is True

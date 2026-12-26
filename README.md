@@ -166,11 +166,13 @@ The fixed preview notebook uses reuse automatically. Its first run in a runtime 
 
 The first production, `productions/monkey_storm_two_shot/`, splits the existing 13-second monkey story into two shots at 6.5 seconds. It uses only the monkey, tree, banana, storm and motorcycle assets already in the repository. Its generator is `tools/build_monkey_storm_production.py`.
 
+A second production, [`productions/porsche_gt3_rain_tunnel/`](productions/porsche_gt3_rain_tunnel/), is a 20-second, five-shot Porsche sequence on a rainy mountain road, through a tunnel and out into sunlight. It uses the animated Porsche car, the generated road/tunnel environment, a rain volume, shot-specific cameras, tunnel lights and both rain and sunlight lighting. The shot generator is `tools/build_porsche_production.py`. See [`docs/porsche_production.md`](docs/porsche_production.md) for the shot list, commands, credits and the requirements this renderer still cannot meet.
+
 Two notebooks render productions without per-run settings. [`notebooks/colab_production_preview.ipynb`](notebooks/colab_production_preview.ipynb) auto-selects the newest production, renders the fixed quick preview, and reuses unchanged shots when its output folder still exists; [`notebooks/colab_production_final.ipynb`](notebooks/colab_production_final.ipynb) renders the fixed final version from scratch. The original single-scene notebook remains unchanged. See [`docs/productions.md`](docs/productions.md) for the production file format, modes, commands, output layout, preview revision and limits.
 
 ## Asset catalog
 
-The models already in the repository are listed in [`assets/catalog.json`](assets/catalog.json). Each entry has a stable id, kind, tags, description, relative path, whether the file is animated or rigged, and any named animation clips. The catalog includes the rigged robot with its `Wave` and `Lean` clips. It does not generate or download models; it makes the available models searchable before a scene agent decides to build new ones.
+The models already in the repository are listed in [`assets/catalog.json`](assets/catalog.json). Each entry has a stable id, kind, tags, description, relative path, whether the file is animated or rigged, and any named animation clips. It includes the rigged robot with its `Wave` and `Lean` clips, a detailed red Porsche 911 GT3 with separate wheels, interior and five shot-specific animation clips, and the generated mountain-road/tunnel environment and rain volume used by the Porsche production. It does not generate or download models; it makes the available models searchable before a scene agent decides to build new ones.
 
 ```bash
 .venv/bin/python main.py assets car

@@ -1,0 +1,1598 @@
+{
+  "version": "1.0",
+  "production_id": "the_last_train",
+  "title": "THE LAST TRAIN \u2014 REFERENCE VIDEO PRODUCTION",
+  "purpose": "Six independent 4-second 3D reference clips for an AI video-generation model.",
+  "delivery": {
+    "separate_clips": true,
+    "concatenated_video_requested": false,
+    "clips": [
+      "scene_01.mp4",
+      "scene_02.mp4",
+      "scene_03.mp4",
+      "scene_04.mp4",
+      "scene_05.mp4",
+      "scene_06.mp4"
+    ],
+    "manifest": "production_manifest.json",
+    "audio": false
+  },
+  "render_settings": {
+    "mode": "final",
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "duration_seconds": 4.0,
+    "frames_per_scene": 96,
+    "profile": "reference",
+    "engine": "cycles",
+    "device": "auto",
+    "audio": false,
+    "passes": "rgb only"
+  },
+  "shared_assets": {
+    "station": "assets/models/the_last_train/desert_station.glb",
+    "station_lights": "assets/models/the_last_train/station_lights.glb",
+    "train": "assets/models/the_last_train/futuristic_train.glb",
+    "traveller": "assets/models/the_last_train/traveller.glb",
+    "dust": "assets/models/the_last_train/dust_motes.glb",
+    "skies": [
+      "assets/textures/the_last_train/sky_sunset.png",
+      "assets/textures/the_last_train/sky_dusk.png",
+      "assets/textures/the_last_train/sky_night.png"
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "duration_seconds": 4.0,
+      "title": "Abandoned station in the desert",
+      "description": "Wide aerial establishing view of a vast abandoned futuristic railway station at golden sunset. A tiny lone traveller stands on the platform.",
+      "source_scene": "shots/scene_01.json",
+      "output_video": "scene_01.mp4",
+      "environment": {
+        "asset": "assets/models/the_last_train/desert_station.glb",
+        "description": "Abandoned low-poly futuristic desert station with platform, ballast track, skeletal arches, far gate, tower, dunes and distant mesas.",
+        "station_lights_asset": null,
+        "dust_asset": null,
+        "sky_image": "assets/textures/the_last_train/sky_sunset.png"
+      },
+      "objects": {
+        "station": "stations and desert visible",
+        "train": {
+          "asset": "assets/models/the_last_train/futuristic_train.glb",
+          "present": false,
+          "animation": null,
+          "position_start": null,
+          "position_end": null,
+          "state": "not arrived yet; absent from this scene"
+        },
+        "traveller": {
+          "asset": "assets/models/the_last_train/traveller.glb",
+          "present": true,
+          "animation": "Stand",
+          "position_start": [
+            5.0,
+            -4.0,
+            0.9
+          ],
+          "position_end": [
+            5.0,
+            -4.0,
+            0.9
+          ],
+          "state": "standing at platform position"
+        }
+      },
+      "character": {
+        "asset": "assets/models/the_last_train/traveller.glb",
+        "present": true,
+        "clip": "Stand",
+        "height_m": 2.0,
+        "position_start": [
+          5.0,
+          -4.0,
+          0.9
+        ],
+        "position_end": [
+          5.0,
+          -4.0,
+          0.9
+        ],
+        "rotation_start_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "action": "stands alone"
+      },
+      "camera": {
+        "position_start": [
+          26.0,
+          -62.0,
+          32.0
+        ],
+        "position_end": [
+          22.0,
+          -46.0,
+          29.0
+        ],
+        "target_start": [
+          2.0,
+          8.0,
+          2.0
+        ],
+        "target_end": [
+          2.0,
+          8.0,
+          2.0
+        ],
+        "focal_length_mm": 24.0,
+        "orientation_euler_degrees_at_start": [
+          67.932,
+          0.0,
+          18.925
+        ],
+        "orientation_euler_degrees_at_end": [
+          64.879,
+          0.0,
+          20.323
+        ],
+        "movement": "slow forward aerial push"
+      },
+      "lighting": {
+        "sky_image": "assets/textures/the_last_train/sky_sunset.png",
+        "world_strength": 0.58,
+        "sun": {
+          "id": "sun",
+          "type": "sun",
+          "position": [
+            0.0,
+            0.0,
+            10.0
+          ],
+          "rotation": [
+            -72.0,
+            0.0,
+            0.0
+          ],
+          "color": "#ffb66f",
+          "energy": 4.2,
+          "shadow": true
+        },
+        "practicals": [],
+        "fill_lights": [
+          {
+            "id": "sunset_fill",
+            "type": "area",
+            "position": [
+              14.0,
+              -18.0,
+              11.0
+            ],
+            "rotation": [
+              55.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8aa2c6",
+            "energy": 420.0,
+            "size": 18.0,
+            "shadow": false
+          }
+        ],
+        "station_lights_on": false,
+        "train_windows_and_interior": null,
+        "summary": "golden sunset, long shadows"
+      },
+      "start_state": {
+        "train": "Absent; platform empty except the traveller.",
+        "camera": {
+          "position": [
+            26.0,
+            -62.0,
+            32.0
+          ],
+          "target": [
+            2.0,
+            8.0,
+            2.0
+          ]
+        },
+        "station_lights": "off"
+      },
+      "end_state": {
+        "train": "Not arrived.",
+        "camera": {
+          "position": [
+            22.0,
+            -46.0,
+            29.0
+          ],
+          "target": [
+            2.0,
+            8.0,
+            2.0
+          ]
+        },
+        "station_lights": "off"
+      },
+      "continuity_dependencies": {
+        "previous_scene": null,
+        "next_scene": "scene_02",
+        "notes": "Same station, traveller, time of day and camera direction. Train not yet present."
+      },
+      "rendering_settings": {
+        "mode": "final",
+        "width": 1280,
+        "height": 720,
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "duration_seconds": 4.0,
+        "frames": 96,
+        "profile": "reference",
+        "engine": "cycles",
+        "device": "auto",
+        "audio": false,
+        "passes": "rgb only"
+      }
+    },
+    {
+      "scene_id": "scene_02",
+      "duration_seconds": 4.0,
+      "title": "The traveller",
+      "description": "Camera slowly pushes toward the lone traveller from behind. The long dark coat moves in the wind and the traveller looks toward the horizon.",
+      "source_scene": "shots/scene_02.json",
+      "output_video": "scene_02.mp4",
+      "environment": {
+        "asset": "assets/models/the_last_train/desert_station.glb",
+        "description": "Abandoned low-poly futuristic desert station with platform, ballast track, skeletal arches, far gate, tower, dunes and distant mesas.",
+        "station_lights_asset": null,
+        "dust_asset": null,
+        "sky_image": "assets/textures/the_last_train/sky_sunset.png"
+      },
+      "objects": {
+        "station": "stations and desert visible",
+        "train": {
+          "asset": "assets/models/the_last_train/futuristic_train.glb",
+          "present": false,
+          "animation": null,
+          "position_start": null,
+          "position_end": null,
+          "state": "not arrived yet; absent from this scene"
+        },
+        "traveller": {
+          "asset": "assets/models/the_last_train/traveller.glb",
+          "present": true,
+          "animation": "Wind",
+          "position_start": [
+            5.0,
+            -4.0,
+            0.9
+          ],
+          "position_end": [
+            5.0,
+            -4.0,
+            0.9
+          ],
+          "state": "standing at platform position"
+        }
+      },
+      "character": {
+        "asset": "assets/models/the_last_train/traveller.glb",
+        "present": true,
+        "clip": "Wind",
+        "height_m": 2.0,
+        "position_start": [
+          5.0,
+          -4.0,
+          0.9
+        ],
+        "position_end": [
+          5.0,
+          -4.0,
+          0.9
+        ],
+        "rotation_start_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "action": "stands, coat moving slightly in wind"
+      },
+      "camera": {
+        "position_start": [
+          5.2,
+          -8.8,
+          1.75
+        ],
+        "position_end": [
+          5.1,
+          -7.0,
+          1.65
+        ],
+        "target_start": [
+          5.0,
+          -4.0,
+          1.9
+        ],
+        "target_end": [
+          5.0,
+          -4.0,
+          1.9
+        ],
+        "focal_length_mm": 52.0,
+        "orientation_euler_degrees_at_start": [
+          91.788,
+          0.0,
+          2.386
+        ],
+        "orientation_euler_degrees_at_end": [
+          94.761,
+          0.0,
+          1.909
+        ],
+        "movement": "slow push toward the traveller from behind"
+      },
+      "lighting": {
+        "sky_image": "assets/textures/the_last_train/sky_sunset.png",
+        "world_strength": 0.55,
+        "sun": {
+          "id": "sun",
+          "type": "sun",
+          "position": [
+            0.0,
+            0.0,
+            10.0
+          ],
+          "rotation": [
+            -73.0,
+            0.0,
+            0.0
+          ],
+          "color": "#ffbd78",
+          "energy": 4.4,
+          "shadow": true
+        },
+        "practicals": [],
+        "fill_lights": [
+          {
+            "id": "silhouette_fill",
+            "type": "area",
+            "position": [
+              8.0,
+              -7.0,
+              3.0
+            ],
+            "rotation": [
+              65.0,
+              0.0,
+              0.0
+            ],
+            "color": "#8aa2c6",
+            "energy": 260.0,
+            "size": 6.0,
+            "shadow": false
+          }
+        ],
+        "station_lights_on": false,
+        "train_windows_and_interior": null,
+        "summary": "golden sunset, long shadows"
+      },
+      "start_state": {
+        "train": "Absent; platform empty except the traveller.",
+        "camera": {
+          "position": [
+            5.2,
+            -8.8,
+            1.75
+          ],
+          "target": [
+            5.0,
+            -4.0,
+            1.9
+          ]
+        },
+        "station_lights": "off"
+      },
+      "end_state": {
+        "train": "Not arrived.",
+        "camera": {
+          "position": [
+            5.1,
+            -7.0,
+            1.65
+          ],
+          "target": [
+            5.0,
+            -4.0,
+            1.9
+          ]
+        },
+        "station_lights": "off"
+      },
+      "continuity_dependencies": {
+        "previous_scene": "scene_01",
+        "next_scene": "scene_03",
+        "notes": "Traveller remains at the same platform position as scene 01."
+      },
+      "rendering_settings": {
+        "mode": "final",
+        "width": 1280,
+        "height": 720,
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "duration_seconds": 4.0,
+        "frames": 96,
+        "profile": "reference",
+        "engine": "cycles",
+        "device": "auto",
+        "audio": false,
+        "passes": "rgb only"
+      }
+    },
+    {
+      "scene_id": "scene_03",
+      "duration_seconds": 4.0,
+      "title": "The train arrives",
+      "description": "Low frontal view down the tracks as a gigantic illuminated futuristic train appears through dusty darkness, its headlights growing larger.",
+      "source_scene": "shots/scene_03.json",
+      "output_video": "scene_03.mp4",
+      "environment": {
+        "asset": "assets/models/the_last_train/desert_station.glb",
+        "description": "Abandoned low-poly futuristic desert station with platform, ballast track, skeletal arches, far gate, tower, dunes and distant mesas.",
+        "station_lights_asset": null,
+        "dust_asset": "assets/models/the_last_train/dust_motes.glb",
+        "sky_image": "assets/textures/the_last_train/sky_dusk.png"
+      },
+      "objects": {
+        "station": "stations and desert visible",
+        "train": {
+          "asset": "assets/models/the_last_train/futuristic_train.glb",
+          "present": true,
+          "animation": "Closed",
+          "position_start": [
+            0.0,
+            70.0,
+            0.0
+          ],
+          "position_end": [
+            0.0,
+            50.0,
+            0.0
+          ],
+          "state": "five-car, 90 m illuminated train; doors closed in scenes 3-4; opening in scene 5; closing in scene 6"
+        },
+        "traveller": {
+          "asset": "assets/models/the_last_train/traveller.glb",
+          "present": false,
+          "animation": null,
+          "position_start": null,
+          "position_end": null,
+          "state": "not visible; train arrival is the subject"
+        }
+      },
+      "character": {
+        "asset": "assets/models/the_last_train/traveller.glb",
+        "present": false,
+        "clip": null,
+        "height_m": 2.0,
+        "position_start": null,
+        "position_end": null,
+        "rotation_start_degrees": null,
+        "action": "no traveller in this scene"
+      },
+      "camera": {
+        "position_start": [
+          0.0,
+          -58.0,
+          0.65
+        ],
+        "position_end": [
+          0.0,
+          -58.0,
+          0.65
+        ],
+        "target_start": [
+          0.0,
+          18.0,
+          2.0
+        ],
+        "target_end": [
+          0.0,
+          18.0,
+          2.0
+        ],
+        "focal_length_mm": 33.0,
+        "orientation_euler_degrees_at_start": [
+          91.018,
+          -0.0,
+          0.0
+        ],
+        "orientation_euler_degrees_at_end": [
+          91.018,
+          -0.0,
+          0.0
+        ],
+        "movement": "fixed, low, centred on the tracks"
+      },
+      "lighting": {
+        "sky_image": "assets/textures/the_last_train/sky_dusk.png",
+        "world_strength": 0.48,
+        "sun": {
+          "id": "sun",
+          "type": "sun",
+          "position": [
+            0.0,
+            0.0,
+            10.0
+          ],
+          "rotation": [
+            -78.0,
+            0.0,
+            0.0
+          ],
+          "color": "#ff9658",
+          "energy": 1.15,
+          "shadow": true
+        },
+        "practicals": [
+          {
+            "id": "train_headlight_spill",
+            "type": "point",
+            "position": [
+              0.0,
+              2.0,
+              2.2
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffe2b0",
+            "energy": 1000.0,
+            "radius": 0.7,
+            "shadow": false
+          }
+        ],
+        "fill_lights": [
+          {
+            "id": "dusk_fill",
+            "type": "area",
+            "position": [
+              12.0,
+              -15.0,
+              12.0
+            ],
+            "rotation": [
+              55.0,
+              0.0,
+              0.0
+            ],
+            "color": "#40557c",
+            "energy": 220.0,
+            "size": 18.0,
+            "shadow": false
+          }
+        ],
+        "station_lights_on": false,
+        "train_windows_and_interior": "warm emissive train windows and doorway interior",
+        "summary": "darkening dusk with strong headlights"
+      },
+      "start_state": {
+        "train": "Train far down the tracks, doors closed.",
+        "camera": {
+          "position": [
+            0.0,
+            -58.0,
+            0.65
+          ],
+          "target": [
+            0.0,
+            18.0,
+            2.0
+          ]
+        },
+        "station_lights": "off"
+      },
+      "end_state": {
+        "train": "Train front near the station; doors closed.",
+        "camera": {
+          "position": [
+            0.0,
+            -58.0,
+            0.65
+          ],
+          "target": [
+            0.0,
+            18.0,
+            2.0
+          ]
+        },
+        "station_lights": "off"
+      },
+      "continuity_dependencies": {
+        "previous_scene": "scene_02",
+        "next_scene": "scene_04",
+        "notes": "Train enters from the far gate; no traveller on the tracks."
+      },
+      "rendering_settings": {
+        "mode": "final",
+        "width": 1280,
+        "height": 720,
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "duration_seconds": 4.0,
+        "frames": 96,
+        "profile": "reference",
+        "engine": "cycles",
+        "device": "auto",
+        "audio": false,
+        "passes": "rgb only"
+      }
+    },
+    {
+      "scene_id": "scene_04",
+      "duration_seconds": 4.0,
+      "title": "Passing train",
+      "description": "Side-tracking shot of the huge train slowing along the platform. Illuminated windows and platform lights reflect while the traveller appears briefly in the foreground.",
+      "source_scene": "shots/scene_04.json",
+      "output_video": "scene_04.mp4",
+      "environment": {
+        "asset": "assets/models/the_last_train/desert_station.glb",
+        "description": "Abandoned low-poly futuristic desert station with platform, ballast track, skeletal arches, far gate, tower, dunes and distant mesas.",
+        "station_lights_asset": "assets/models/the_last_train/station_lights.glb",
+        "dust_asset": null,
+        "sky_image": "assets/textures/the_last_train/sky_dusk.png"
+      },
+      "objects": {
+        "station": "stations and desert visible",
+        "train": {
+          "asset": "assets/models/the_last_train/futuristic_train.glb",
+          "present": true,
+          "animation": "Closed",
+          "position_start": [
+            0.0,
+            50.0,
+            0.0
+          ],
+          "position_end": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "state": "five-car, 90 m illuminated train; doors closed in scenes 3-4; opening in scene 5; closing in scene 6"
+        },
+        "traveller": {
+          "asset": "assets/models/the_last_train/traveller.glb",
+          "present": true,
+          "animation": "Stand",
+          "position_start": [
+            5.0,
+            -4.0,
+            0.9
+          ],
+          "position_end": [
+            5.0,
+            -4.0,
+            0.9
+          ],
+          "state": "standing at platform position"
+        }
+      },
+      "character": {
+        "asset": "assets/models/the_last_train/traveller.glb",
+        "present": true,
+        "clip": "Stand",
+        "height_m": 2.0,
+        "position_start": [
+          5.0,
+          -4.0,
+          0.9
+        ],
+        "position_end": [
+          5.0,
+          -4.0,
+          0.9
+        ],
+        "rotation_start_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "action": "stands alone"
+      },
+      "camera": {
+        "position_start": [
+          7.2,
+          47.0,
+          1.75
+        ],
+        "position_end": [
+          7.2,
+          -3.0,
+          1.75
+        ],
+        "target_start": [
+          0.0,
+          50.0,
+          1.9
+        ],
+        "target_end": [
+          0.0,
+          0.0,
+          1.9
+        ],
+        "focal_length_mm": 38.0,
+        "orientation_euler_degrees_at_start": [
+          91.102,
+          0.0,
+          67.38
+        ],
+        "orientation_euler_degrees_at_end": [
+          91.102,
+          0.0,
+          67.38
+        ],
+        "movement": "parallel side-tracking camera following the slowing train"
+      },
+      "lighting": {
+        "sky_image": "assets/textures/the_last_train/sky_dusk.png",
+        "world_strength": 0.5,
+        "sun": {
+          "id": "sun",
+          "type": "sun",
+          "position": [
+            0.0,
+            0.0,
+            10.0
+          ],
+          "rotation": [
+            -83.0,
+            0.0,
+            0.0
+          ],
+          "color": "#ff9a5f",
+          "energy": 0.55,
+          "shadow": true
+        },
+        "practicals": [
+          {
+            "id": "platform_light_-36",
+            "type": "area",
+            "position": [
+              8.0,
+              -36.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_-18",
+            "type": "area",
+            "position": [
+              8.0,
+              -18.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_0",
+            "type": "area",
+            "position": [
+              8.0,
+              0.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_18",
+            "type": "area",
+            "position": [
+              8.0,
+              18.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_36",
+            "type": "area",
+            "position": [
+              8.0,
+              36.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_edge_fill",
+            "type": "area",
+            "position": [
+              2.4,
+              0.0,
+              1.2
+            ],
+            "rotation": [
+              0.0,
+              70.0,
+              0.0
+            ],
+            "color": "#ffd0a0",
+            "energy": 130.0,
+            "size": 18.0,
+            "shadow": false
+          }
+        ],
+        "fill_lights": [
+          {
+            "id": "dusk_cool_fill",
+            "type": "area",
+            "position": [
+              18.0,
+              -15.0,
+              12.0
+            ],
+            "rotation": [
+              55.0,
+              0.0,
+              0.0
+            ],
+            "color": "#40567a",
+            "energy": 260.0,
+            "size": 18.0,
+            "shadow": false
+          }
+        ],
+        "station_lights_on": true,
+        "train_windows_and_interior": "warm emissive train windows and doorway interior",
+        "summary": "dusk, station lights, train-window reflections"
+      },
+      "start_state": {
+        "train": "Train centre at y=50, doors closed; traveller at platform position.",
+        "camera": {
+          "position": [
+            7.2,
+            47.0,
+            1.75
+          ],
+          "target": [
+            0.0,
+            50.0,
+            1.9
+          ]
+        },
+        "station_lights": "on"
+      },
+      "end_state": {
+        "train": "Train stopped at the platform, doors closed.",
+        "camera": {
+          "position": [
+            7.2,
+            -3.0,
+            1.75
+          ],
+          "target": [
+            0.0,
+            0.0,
+            1.9
+          ]
+        },
+        "station_lights": "on"
+      },
+      "continuity_dependencies": {
+        "previous_scene": "scene_03",
+        "next_scene": "scene_05",
+        "notes": "Train continues the deceleration from scene 03's end and stops at y=0 for scene 05."
+      },
+      "rendering_settings": {
+        "mode": "final",
+        "width": 1280,
+        "height": 720,
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "duration_seconds": 4.0,
+        "frames": 96,
+        "profile": "reference",
+        "engine": "cycles",
+        "device": "auto",
+        "audio": false,
+        "passes": "rgb only"
+      }
+    },
+    {
+      "scene_id": "scene_05",
+      "duration_seconds": 4.0,
+      "title": "The doors open",
+      "description": "Platform-level view of the train doors opening. Warm interior light spills onto the dark platform as the traveller approaches the entrance.",
+      "source_scene": "shots/scene_05.json",
+      "output_video": "scene_05.mp4",
+      "environment": {
+        "asset": "assets/models/the_last_train/desert_station.glb",
+        "description": "Abandoned low-poly futuristic desert station with platform, ballast track, skeletal arches, far gate, tower, dunes and distant mesas.",
+        "station_lights_asset": "assets/models/the_last_train/station_lights.glb",
+        "dust_asset": null,
+        "sky_image": "assets/textures/the_last_train/sky_night.png"
+      },
+      "objects": {
+        "station": "stations and desert visible",
+        "train": {
+          "asset": "assets/models/the_last_train/futuristic_train.glb",
+          "present": true,
+          "animation": "Opening",
+          "position_start": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "position_end": null,
+          "state": "five-car, 90 m illuminated train; doors closed in scenes 3-4; opening in scene 5; closing in scene 6"
+        },
+        "traveller": {
+          "asset": "assets/models/the_last_train/traveller.glb",
+          "present": true,
+          "animation": "Walk",
+          "position_start": [
+            5.0,
+            -4.0,
+            0.9
+          ],
+          "position_end": [
+            2.3,
+            -0.2,
+            0.9
+          ],
+          "state": "walking toward the train door"
+        }
+      },
+      "character": {
+        "asset": "assets/models/the_last_train/traveller.glb",
+        "present": true,
+        "clip": "Walk",
+        "height_m": 2.0,
+        "position_start": [
+          5.0,
+          -4.0,
+          0.9
+        ],
+        "position_end": [
+          2.3,
+          -0.2,
+          0.9
+        ],
+        "rotation_start_degrees": [
+          0.0,
+          0.0,
+          35.4
+        ],
+        "action": "walks toward the door"
+      },
+      "camera": {
+        "position_start": [
+          6.4,
+          -5.4,
+          1.55
+        ],
+        "position_end": [
+          6.4,
+          -5.4,
+          1.55
+        ],
+        "target_start": [
+          1.52,
+          0.0,
+          1.7
+        ],
+        "target_end": [
+          1.52,
+          0.0,
+          1.7
+        ],
+        "focal_length_mm": 45.0,
+        "orientation_euler_degrees_at_start": [
+          91.181,
+          0.0,
+          42.104
+        ],
+        "orientation_euler_degrees_at_end": [
+          91.181,
+          0.0,
+          42.104
+        ],
+        "movement": "fixed platform-level medium shot"
+      },
+      "lighting": {
+        "sky_image": "assets/textures/the_last_train/sky_night.png",
+        "world_strength": 0.42,
+        "sun": {
+          "id": "sun",
+          "type": "sun",
+          "position": [
+            0.0,
+            0.0,
+            10.0
+          ],
+          "rotation": [
+            -85.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8fa8cd",
+          "energy": 0.28,
+          "shadow": true
+        },
+        "practicals": [
+          {
+            "id": "door_spill",
+            "type": "point",
+            "position": [
+              1.82,
+              0.0,
+              2.05
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffb46a",
+            "energy": 800.0,
+            "radius": 0.5,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_-36",
+            "type": "area",
+            "position": [
+              8.0,
+              -36.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_-18",
+            "type": "area",
+            "position": [
+              8.0,
+              -18.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_0",
+            "type": "area",
+            "position": [
+              8.0,
+              0.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_18",
+            "type": "area",
+            "position": [
+              8.0,
+              18.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_36",
+            "type": "area",
+            "position": [
+              8.0,
+              36.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_edge_fill",
+            "type": "area",
+            "position": [
+              2.4,
+              0.0,
+              1.2
+            ],
+            "rotation": [
+              0.0,
+              70.0,
+              0.0
+            ],
+            "color": "#ffd0a0",
+            "energy": 130.0,
+            "size": 18.0,
+            "shadow": false
+          }
+        ],
+        "fill_lights": [
+          {
+            "id": "night_cool_fill",
+            "type": "area",
+            "position": [
+              18.0,
+              -12.0,
+              12.0
+            ],
+            "rotation": [
+              50.0,
+              0.0,
+              0.0
+            ],
+            "color": "#3c5278",
+            "energy": 320.0,
+            "size": 18.0,
+            "shadow": false
+          }
+        ],
+        "station_lights_on": true,
+        "train_windows_and_interior": "warm emissive train windows and doorway interior",
+        "summary": "cool night exterior and warm interior spill"
+      },
+      "start_state": {
+        "train": "Train stopped at y=0, doors closed, traveller at platform position.",
+        "camera": {
+          "position": [
+            6.4,
+            -5.4,
+            1.55
+          ],
+          "target": [
+            1.52,
+            0.0,
+            1.7
+          ]
+        },
+        "station_lights": "on"
+      },
+      "end_state": {
+        "train": "Doors fully open; traveller reaching the doorway.",
+        "camera": {
+          "position": [
+            6.4,
+            -5.4,
+            1.55
+          ],
+          "target": [
+            1.52,
+            0.0,
+            1.7
+          ]
+        },
+        "station_lights": "on"
+      },
+      "continuity_dependencies": {
+        "previous_scene": "scene_04",
+        "next_scene": "scene_06",
+        "notes": "Doors open for the first time; traveller starts from the position held in scenes 01, 02 and 04."
+      },
+      "rendering_settings": {
+        "mode": "final",
+        "width": 1280,
+        "height": 720,
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "duration_seconds": 4.0,
+        "frames": 96,
+        "profile": "reference",
+        "engine": "cycles",
+        "device": "auto",
+        "audio": false,
+        "passes": "rgb only"
+      }
+    },
+    {
+      "scene_id": "scene_06",
+      "duration_seconds": 4.0,
+      "title": "Entering the train",
+      "description": "Wide rear view of the traveller stepping into the glowing train as the camera pulls back and the doors slide closed.",
+      "source_scene": "shots/scene_06.json",
+      "output_video": "scene_06.mp4",
+      "environment": {
+        "asset": "assets/models/the_last_train/desert_station.glb",
+        "description": "Abandoned low-poly futuristic desert station with platform, ballast track, skeletal arches, far gate, tower, dunes and distant mesas.",
+        "station_lights_asset": "assets/models/the_last_train/station_lights.glb",
+        "dust_asset": null,
+        "sky_image": "assets/textures/the_last_train/sky_night.png"
+      },
+      "objects": {
+        "station": "stations and desert visible",
+        "train": {
+          "asset": "assets/models/the_last_train/futuristic_train.glb",
+          "present": true,
+          "animation": "Closing",
+          "position_start": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "position_end": null,
+          "state": "five-car, 90 m illuminated train; doors closed in scenes 3-4; opening in scene 5; closing in scene 6"
+        },
+        "traveller": {
+          "asset": "assets/models/the_last_train/traveller.glb",
+          "present": true,
+          "animation": "Walk",
+          "position_start": [
+            2.3,
+            -0.2,
+            0.9
+          ],
+          "position_end": [
+            1.1,
+            0.02,
+            0.9
+          ],
+          "state": "walking into the train"
+        }
+      },
+      "character": {
+        "asset": "assets/models/the_last_train/traveller.glb",
+        "present": true,
+        "clip": "Walk",
+        "height_m": 2.0,
+        "position_start": [
+          2.3,
+          -0.2,
+          0.9
+        ],
+        "position_end": [
+          1.1,
+          0.02,
+          0.9
+        ],
+        "rotation_start_degrees": [
+          0.0,
+          0.0,
+          80.5
+        ],
+        "action": "walks through the train doorway"
+      },
+      "camera": {
+        "position_start": [
+          6.0,
+          -2.8,
+          1.75
+        ],
+        "position_end": [
+          8.2,
+          -3.6,
+          2.05
+        ],
+        "target_start": [
+          1.52,
+          0.0,
+          1.65
+        ],
+        "target_end": [
+          1.52,
+          0.0,
+          1.65
+        ],
+        "focal_length_mm": 38.0,
+        "orientation_euler_degrees_at_start": [
+          88.916,
+          0.0,
+          57.995
+        ],
+        "orientation_euler_degrees_at_end": [
+          86.983,
+          0.0,
+          61.679
+        ],
+        "movement": "slow pull backward from the train doorway"
+      },
+      "lighting": {
+        "sky_image": "assets/textures/the_last_train/sky_night.png",
+        "world_strength": 0.4,
+        "sun": {
+          "id": "sun",
+          "type": "sun",
+          "position": [
+            0.0,
+            0.0,
+            10.0
+          ],
+          "rotation": [
+            -85.0,
+            0.0,
+            0.0
+          ],
+          "color": "#8199bf",
+          "energy": 0.22,
+          "shadow": true
+        },
+        "practicals": [
+          {
+            "id": "door_spill",
+            "type": "point",
+            "position": [
+              1.82,
+              0.0,
+              2.05
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffb46a",
+            "energy": 560.0,
+            "radius": 0.5,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_-36",
+            "type": "area",
+            "position": [
+              8.0,
+              -36.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_-18",
+            "type": "area",
+            "position": [
+              8.0,
+              -18.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_0",
+            "type": "area",
+            "position": [
+              8.0,
+              0.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_18",
+            "type": "area",
+            "position": [
+              8.0,
+              18.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_light_36",
+            "type": "area",
+            "position": [
+              8.0,
+              36.0,
+              12.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color": "#ffc38a",
+            "energy": 180.0,
+            "size": 10.0,
+            "shadow": false
+          },
+          {
+            "id": "platform_edge_fill",
+            "type": "area",
+            "position": [
+              2.4,
+              0.0,
+              1.2
+            ],
+            "rotation": [
+              0.0,
+              70.0,
+              0.0
+            ],
+            "color": "#ffd0a0",
+            "energy": 130.0,
+            "size": 18.0,
+            "shadow": false
+          }
+        ],
+        "fill_lights": [
+          {
+            "id": "night_cool_fill",
+            "type": "area",
+            "position": [
+              18.0,
+              -12.0,
+              12.0
+            ],
+            "rotation": [
+              50.0,
+              0.0,
+              0.0
+            ],
+            "color": "#3b4f73",
+            "energy": 300.0,
+            "size": 18.0,
+            "shadow": false
+          }
+        ],
+        "station_lights_on": true,
+        "train_windows_and_interior": "warm emissive train windows and doorway interior",
+        "summary": "night, warm interior glow as doors close"
+      },
+      "start_state": {
+        "train": "Train stopped at y=0, doors open, traveller at the doorway.",
+        "camera": {
+          "position": [
+            6.0,
+            -2.8,
+            1.75
+          ],
+          "target": [
+            1.52,
+            0.0,
+            1.65
+          ]
+        },
+        "station_lights": "on"
+      },
+      "end_state": {
+        "train": "Doors closed; traveller inside; empty platform.",
+        "camera": {
+          "position": [
+            8.2,
+            -3.6,
+            2.05
+          ],
+          "target": [
+            1.52,
+            0.0,
+            1.65
+          ]
+        },
+        "station_lights": "on"
+      },
+      "continuity_dependencies": {
+        "previous_scene": "scene_05",
+        "next_scene": null,
+        "notes": "Traveller starts at the doorway, doors begin open and close at the end."
+      },
+      "rendering_settings": {
+        "mode": "final",
+        "width": 1280,
+        "height": 720,
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "duration_seconds": 4.0,
+        "frames": 96,
+        "profile": "reference",
+        "engine": "cycles",
+        "device": "auto",
+        "audio": false,
+        "passes": "rgb only"
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Abandoned station in the desert",
+    "description": "Wide aerial establishing view of a vast abandoned futuristic railway station at golden sunset. A tiny lone traveller stands on the platform.",
+    "scene_id": "scene_01"
+  },
+  "scene": {
+    "name": "scene_01",
+    "description": "Wide aerial establishing view of a vast abandoned futuristic railway station at golden sunset. A tiny lone traveller stands on the platform.",
+    "duration": 4.0,
+    "world": {
+      "image": "assets/textures/the_last_train/sky_sunset.png",
+      "color": "#3c3446",
+      "strength": 0.58,
+      "rotation": 0.0
+    }
+  },
+  "passes": {
+    "rgb": true,
+    "depth": false,
+    "normals": false,
+    "masks": false,
+    "edges": false
+  },
+  "materials": {},
+  "objects": [
+    {
+      "id": "station",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/desert_station.glb"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "traveller",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/traveller.glb",
+        "preserve_hierarchy": true,
+        "animation": "Stand"
+      },
+      "position": [
+        5.0,
+        -4.0,
+        0.9
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "camera": {
+    "type": "perspective",
+    "position": [
+      26.0,
+      -62.0,
+      32.0
+    ],
+    "focal_length": 24.0,
+    "clip_start": 0.1,
+    "clip_end": 1500.0,
+    "target": {
+      "type": "point",
+      "position": [
+        2.0,
+        8.0,
+        2.0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "animation": [
+      {
+        "property": "location",
+        "from": [
+          26.0,
+          -62.0,
+          32.0
+        ],
+        "to": [
+          22.0,
+          -46.0,
+          29.0
+        ],
+        "start": 0.0,
+        "end": 4.0,
+        "easing": "ease_in_out"
+      }
+    ]
+  },
+  "lights": [
+    {
+      "id": "sun",
+      "type": "sun",
+      "position": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "rotation": [
+        -72.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffb66f",
+      "energy": 4.2,
+      "shadow": true
+    },
+    {
+      "id": "sunset_fill",
+      "type": "area",
+      "position": [
+        14.0,
+        -18.0,
+        11.0
+      ],
+      "rotation": [
+        55.0,
+        0.0,
+        0.0
+      ],
+      "color": "#8aa2c6",
+      "energy": 420.0,
+      "size": 18.0,
+      "shadow": false
+    }
+  ]
+}

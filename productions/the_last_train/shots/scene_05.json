@@ -1,0 +1,328 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "The doors open",
+    "description": "Platform-level view of the train doors opening. Warm interior light spills onto the dark platform as the traveller approaches the entrance.",
+    "scene_id": "scene_05"
+  },
+  "scene": {
+    "name": "scene_05",
+    "description": "Platform-level view of the train doors opening. Warm interior light spills onto the dark platform as the traveller approaches the entrance.",
+    "duration": 4.0,
+    "world": {
+      "image": "assets/textures/the_last_train/sky_night.png",
+      "color": "#172033",
+      "strength": 0.42,
+      "rotation": 0.0
+    }
+  },
+  "passes": {
+    "rgb": true,
+    "depth": false,
+    "normals": false,
+    "masks": false,
+    "edges": false
+  },
+  "materials": {},
+  "objects": [
+    {
+      "id": "station",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/desert_station.glb"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "station_lights",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/station_lights.glb"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "train",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/futuristic_train.glb",
+        "preserve_hierarchy": true,
+        "animation": "Opening"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "traveller",
+      "type": "imported_model",
+      "params": {
+        "path": "assets/models/the_last_train/traveller.glb",
+        "preserve_hierarchy": true,
+        "animation": "Walk"
+      },
+      "position": [
+        5.0,
+        -4.0,
+        0.9
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        35.4
+      ],
+      "animation": [
+        {
+          "property": "location",
+          "from": [
+            5.0,
+            -4.0,
+            0.9
+          ],
+          "to": [
+            2.3,
+            -0.2,
+            0.9
+          ],
+          "start": 0.0,
+          "end": 4.0,
+          "easing": "linear"
+        },
+        {
+          "property": "rotation",
+          "easing": "linear",
+          "keyframes": [
+            {
+              "time": 0.0,
+              "value": [
+                0.0,
+                0.0,
+                35.4
+              ]
+            },
+            {
+              "time": 4.0,
+              "value": [
+                0.0,
+                0.0,
+                35.4
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "type": "perspective",
+    "position": [
+      6.4,
+      -5.4,
+      1.55
+    ],
+    "focal_length": 45.0,
+    "clip_start": 0.1,
+    "clip_end": 1500.0,
+    "target": {
+      "type": "point",
+      "position": [
+        1.52,
+        0.0,
+        1.7
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "lights": [
+    {
+      "id": "sun",
+      "type": "sun",
+      "position": [
+        0.0,
+        0.0,
+        10.0
+      ],
+      "rotation": [
+        -85.0,
+        0.0,
+        0.0
+      ],
+      "color": "#8fa8cd",
+      "energy": 0.28,
+      "shadow": true
+    },
+    {
+      "id": "night_cool_fill",
+      "type": "area",
+      "position": [
+        18.0,
+        -12.0,
+        12.0
+      ],
+      "rotation": [
+        50.0,
+        0.0,
+        0.0
+      ],
+      "color": "#3c5278",
+      "energy": 320.0,
+      "size": 18.0,
+      "shadow": false
+    },
+    {
+      "id": "door_spill",
+      "type": "point",
+      "position": [
+        1.82,
+        0.0,
+        2.05
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffb46a",
+      "energy": 800.0,
+      "radius": 0.5,
+      "shadow": false
+    },
+    {
+      "id": "platform_light_-36",
+      "type": "area",
+      "position": [
+        8.0,
+        -36.0,
+        12.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffc38a",
+      "energy": 180.0,
+      "size": 10.0,
+      "shadow": false
+    },
+    {
+      "id": "platform_light_-18",
+      "type": "area",
+      "position": [
+        8.0,
+        -18.0,
+        12.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffc38a",
+      "energy": 180.0,
+      "size": 10.0,
+      "shadow": false
+    },
+    {
+      "id": "platform_light_0",
+      "type": "area",
+      "position": [
+        8.0,
+        0.0,
+        12.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffc38a",
+      "energy": 180.0,
+      "size": 10.0,
+      "shadow": false
+    },
+    {
+      "id": "platform_light_18",
+      "type": "area",
+      "position": [
+        8.0,
+        18.0,
+        12.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffc38a",
+      "energy": 180.0,
+      "size": 10.0,
+      "shadow": false
+    },
+    {
+      "id": "platform_light_36",
+      "type": "area",
+      "position": [
+        8.0,
+        36.0,
+        12.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": "#ffc38a",
+      "energy": 180.0,
+      "size": 10.0,
+      "shadow": false
+    },
+    {
+      "id": "platform_edge_fill",
+      "type": "area",
+      "position": [
+        2.4,
+        0.0,
+        1.2
+      ],
+      "rotation": [
+        0.0,
+        70.0,
+        0.0
+      ],
+      "color": "#ffd0a0",
+      "energy": 130.0,
+      "size": 18.0,
+      "shadow": false
+    }
+  ]
+}

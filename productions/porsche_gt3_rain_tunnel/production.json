@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "Porsche 911 GT3: Rain, Tunnel, Sunlight",
+    "description": "A 20-second five-shot sequence: a red Porsche 911 GT3 on a rainy mountain road, through a tunnel, out into a sunlit corner.",
+    "style": "cinematic automotive previsualisation",
+    "storyboard": [
+      "0-4 s: aerial approach in the storm",
+      "4-8 s: low front three-quarter tracking",
+      "8-12 s: close-up rear wheel and wet road",
+      "12-16 s: rear tracking through the tunnel",
+      "16-20 s: side tracking as the car exits into sunlight and turns"
+    ]
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "title": "Approach in the storm",
+      "description": "Wide aerial establishing shot of the mountain road and the approaching car in heavy rain.",
+      "scene": "shots/shot_01.json"
+    },
+    {
+      "id": "shot_02",
+      "title": "Low front tracking",
+      "description": "Low three-quarter front tracking shot through the rain.",
+      "scene": "shots/shot_02.json"
+    },
+    {
+      "id": "shot_03",
+      "title": "Wheel and spray",
+      "description": "Close-up of the rotating rear wheel, wet road and tyre spray.",
+      "scene": "shots/shot_03.json"
+    },
+    {
+      "id": "shot_04",
+      "title": "Tunnel run",
+      "description": "Rear tracking shot as the car enters and drives through the illuminated tunnel.",
+      "scene": "shots/shot_04.json"
+    },
+    {
+      "id": "shot_05",
+      "title": "Exit and corner",
+      "description": "Side tracking shot as the car exits into sunlight and takes the sweeping corner.",
+      "scene": "shots/shot_05.json"
+    }
+  ]
+}

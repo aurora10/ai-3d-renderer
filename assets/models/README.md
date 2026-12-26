@@ -15,6 +15,15 @@ They were generated with Blender 3.6.23 by [`tools/build_story_assets.py`](../..
 
 [`tools/build_story_scene.py`](../../tools/build_story_scene.py) builds the story scene JSON. The scene is `examples/monkey_motorcycle_story.json`.
 
+## Porsche 911 GT3 (`porsche_911_gt3.glb`)
+
+- **Source geometry:** from the public `namank221/pgt3` repository, `tier1/assets/gt3.glb`.
+- **Original author:** ChevroletSS on Sketchfab, "Porsche 911 GT3 (992)".
+- **Source page:** https://sketchfab.com/3d-models/porsche-911-gt3-78d5c47ab2554c2592b7e499179a0792
+- **License:** Creative Commons Attribution 4.0 International (CC-BY-4.0). Attribution is required for redistribution.
+- **Model facts:** 8,594,444 bytes, 239,088 triangles, 56 PBR materials, no image textures, detailed interior and separate wheel, brake, disc, hub and caliper parts.
+- **Local changes:** the unprocessed source is kept under `assets/models/source/`. The production asset is built locally by [`tools/build_porsche_gt3_asset.py`](../../tools/build_porsche_gt3_asset.py). It recolours the paint deep red, makes the headlights emissive, adds wheel pivots with front steering, a body suspension group and five named clips (`Shot01`–`Shot05`) matching the five production shots. The source file is not executed and is not downloaded by the renderer.
+
 ## Rigged robot (`rigged_robot.glb`)
 
 A small original two-bone character with two clips:
@@ -41,3 +50,17 @@ The reference image supplied for this task is a blue wireframe illustration of a
 
 - Supplied by the project user as the design reference: https://chatgpt.com/s/i_6b2ebbe1fa288191a9255afb934198ca
 - Stored locally only so the visual comparison remains available if the share link expires. Its original author and licence are unknown; do not redistribute it as a standalone asset.
+
+
+## Porsche mountain environment and rain
+
+The production environment is generated locally by
+[`tools/build_porsche_world.py`](../../tools/build_porsche_world.py) from the
+same route as the car animation.
+
+- `porsche_mountain_world.glb` — wet road with lane markings and puddles,
+  guardrails, rock cliffs, a valley with distant mountains, 243 generated pine
+  trees, and a concrete tunnel with portal walls, a rock cap and ceiling light
+  fixtures. It is a single reusable mesh with material slots.
+- `porsche_rain_field.glb` — a 48 m × 100 m × 58 m volume of 2,800 modelled rain
+  streaks. The scene drops it through the shot with a location track.
